@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A five-day seminar on how language models are built. Research readings, a shared model build, and small experiments for six student pairs.">
+  <meta name="description" content="A five-day seminar on how language models are built. Research readings, a shared model build, and small experiments for 12–14 students.">
   <meta name="theme-color" content="#f5f6ef">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Building LLMs | Seminar">
@@ -50,7 +50,7 @@
     <div class="container">
       <ul class="seminar-facts" role="list" aria-label="Seminar at a glance">
         <li><span>Format</span><strong>Five-day intensive</strong></li>
-        <li><span>Cohort</span><strong>12 students, 6 pairs</strong></li>
+        <li><span>Cohort</span><strong>12–14 students</strong></li>
         <li><span>Prerequisite</span><a href="#b5">Transformer fundamentals</a></li>
       </ul>
     </div>
@@ -63,9 +63,9 @@
         </header>
         <div class="overview-copy">
           <p class="lead">Start with a shared repository, an accessible text collection, and a model configuration everyone can run. Follow the build from data selection and pretraining through post-training, serving, and evaluation.</p>
-          <p>Each pair takes a different question along the way. Read one main paper closely and pick a companion. For the discussion, start with the problem, the central mechanism, and one revealing figure or experiment. The playbooks and course materials can help connect the reading to code.</p>
+          <p>Each group takes a different question along the way. Read one main paper closely and pick a companion. For the discussion, start with the problem, the central mechanism, and one revealing figure or experiment. The playbooks and course materials can help connect the reading to code.</p>
           <p>Bring a small demonstration or result. Examples include a few training runs, a simulation, a profiler trace, a working implementation, or an investigation of model outputs. Share what you tried, what you observed, and what you would try next.</p>
-          <a class="text-link" href="#participation">What each pair contributes</a>
+          <a class="text-link" href="#participation">What each group contributes</a>
         </div>
       </div>
     </section>
@@ -75,38 +75,38 @@
         <header class="section-heading">
           <p class="eyebrow">Schedule</p>
           <h2 id="schedule-title">Five days, from data to generation</h2>
-          <p>A typical day combines a 40–50 minute paper discussion, a short shared build session, and project time. On the final day, each pair has 10–15 minutes to demonstrate its work.</p>
+          <p>A typical day combines a 40–50 minute paper discussion, a short shared build session, and project time. On the final day, each group has 10–15 minutes to demonstrate its work.</p>
         </header>
         <ol class="days" role="list">
           <li>
             <p class="day-label">Day 1</p>
             <h3>Data and scaling</h3>
             <p>Choose a corpus and start the shared model build.</p>
-            <p class="day-pairs"><a href="#pair-a">Pair A</a> and <a href="#pair-b">Pair B</a></p>
+            <p class="day-pairs"><a href="#pair-a">Group A</a> and <a href="#pair-b">Group B</a></p>
           </li>
           <li>
             <p class="day-label">Day 2</p>
             <h3>Optimizers and sparse models</h3>
             <p>Compare AdamW and Muon on the shared model. Examine how sparse routing assigns tokens to experts.</p>
-            <p class="day-pairs"><a href="#pair-c">Pair C</a></p>
+            <p class="day-pairs"><a href="#pair-c">Group C</a>. Add <a href="#pair-g">Group G</a> if 14 students enroll.</p>
           </li>
           <li>
             <p class="day-label">Day 3</p>
             <h3>Instructions and preferences</h3>
             <p>Compare supervised fine-tuning on demonstrations with preference training on pairs of answers.</p>
-            <p class="day-pairs"><a href="#pair-d">Pair D</a></p>
+            <p class="day-pairs"><a href="#pair-d">Group D</a></p>
           </li>
           <li>
             <p class="day-label">Day 4</p>
             <h3>RL and distillation</h3>
             <p>Sample solutions and compare a verifier’s outcome reward with a teacher’s token-level feedback.</p>
-            <p class="day-pairs"><a href="#pair-e">Pair E</a></p>
+            <p class="day-pairs"><a href="#pair-e">Group E</a></p>
           </li>
           <li>
             <p class="day-label">Day 5</p>
             <h3>Inference and evaluation</h3>
             <p>Measure serving latency or reasoning accuracy at a fixed budget, then share project demos.</p>
-            <p class="day-pairs"><a href="#pair-f">Pair F</a></p>
+            <p class="day-pairs"><a href="#pair-f">Group F</a></p>
           </li>
         </ol>
       </div>
@@ -115,40 +115,45 @@
     <section class="section pairs" id="pairs" aria-labelledby="pairs-title">
       <div class="container">
         <header class="section-heading">
-          <p class="eyebrow">Suggested reading assignments</p>
-          <h2 id="pairs-title">Six pairs, six starting points</h2>
+          <h2 id="pairs-title">Reading assignments</h2>
+          <p>For 12 students, form six pairs. For 13, form five pairs and one trio. For 14, form seven pairs.</p>
           <p>Pick one route and start with about two readings. The technical reports point to selected sections.</p>
         </header>
         <div class="pair-grid">
           <article class="pair" id="pair-a">
-            <p class="pair-label">Pair A</p>
+            <p class="pair-label">Group A</p>
             <h3>Data and mixtures</h3>
             <p>Pair <a href="#d1">FineWeb</a> with <a href="#d3">DoReMi</a> for learned mixtures or <a href="#d5">RegMix-D</a> for mixtures that change during training.</p>
           </article>
           <article class="pair" id="pair-b">
-            <p class="pair-label">Pair B</p>
+            <p class="pair-label">Group B</p>
             <h3>Scaling and budgets</h3>
             <p>Pair <a href="#l2">Chinchilla</a> with <a href="#l5">MoE scaling</a>, <a href="#l3">data-constrained scaling</a>, or <a href="#l4">inference-aware scaling</a>.</p>
           </article>
           <article class="pair" id="pair-c">
-            <p class="pair-label">Pair C</p>
+            <p class="pair-label">Group C</p>
             <h3>Muon and mixture of experts</h3>
-            <p>For optimization, read <a href="#o3">Moonlight</a> and the <a href="#o4">Kimi K2 optimizer section</a>. For routing, pair <a href="#a2">Switch Transformers</a> with <a href="#a4">Kimi K3</a>.</p>
+            <p>For optimization, read <a href="#o3">Moonlight</a> and the <a href="#o4">Kimi K2 optimizer section</a>. With six groups, routing is another option. Read <a href="#a2">Switch Transformers</a> and <a href="#a4">Kimi K3</a>.</p>
           </article>
           <article class="pair" id="pair-d">
-            <p class="pair-label">Pair D</p>
+            <p class="pair-label">Group D</p>
             <h3>Instructions and preferences</h3>
             <p>Start with <a href="#s1">LIMA</a> and <a href="#p1">DPO</a>. Use the <a href="#olmo-post-training">Olmo 3 post-training recipe</a> to see how the two stages fit together.</p>
           </article>
           <article class="pair" id="pair-e">
-            <p class="pair-label">Pair E</p>
+            <p class="pair-label">Group E</p>
             <h3>Reinforcement learning and distillation</h3>
             <p>Pair <a href="#r2">DeepSeek-R1</a> with the <a href="#t2">on-policy distillation walkthrough</a>. Use <a href="#r4">DAPO</a> or the <a href="#t1">GKD paper</a> for a deeper look at the chosen experiment.</p>
           </article>
           <article class="pair" id="pair-f">
-            <p class="pair-label">Pair F</p>
+            <p class="pair-label">Group F</p>
             <h3>Inference and evaluation</h3>
             <p>Pair <a href="#i1">PagedAttention</a> with <a href="#i4">DeepSeek-V4.1-Flash</a> for long-context serving or <a href="#e3">LiveCodeBench Pro</a> for evaluation.</p>
+          </article>
+          <article class="pair" id="pair-g">
+            <p class="pair-label">Group G (optional)</p>
+            <h3>Sparse routing and experts</h3>
+            <p>With 14 students, lead the <a href="#moe-lab">MoE experiment</a> on Day 2 while Group C focuses on Muon. Read <a href="#a2">Switch Transformers</a> with <a href="#a4">Kimi K3</a>.</p>
           </article>
         </div>
       </div>
@@ -445,7 +450,7 @@
                 <h4><a href="https://arxiv.org/html/2305.18290v2">Direct Preference Optimization: Your Language Model Is Secretly a Reward Model</a></h4>
                 <p class="paper-meta">Rafailov and colleagues · 2023 · Main reading</p>
                 <p>DPO fits chosen and rejected answers from a preference dataset using a fixed reference policy. Compare its offline data with the samples scored during <a href="#reasoning">reinforcement learning</a>.</p>
-                <p class="paper-route"><strong>Start with</strong> Sections 3 and 4 and Appendix B. Follow the derivation in Appendix A.1 and A.2 if it helps answer the pair’s question.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 3 and 4 and Appendix B. Follow the derivation in Appendix A.1 and A.2 if it helps answer your group’s question.</p>
               </article>
               <article class="paper" id="p2">
                 <h4><a href="https://arxiv.org/html/2203.02155v1">Training Language Models to Follow Instructions with Human Feedback</a></h4>
@@ -603,7 +608,7 @@
                 <h4><a href="https://arxiv.org/html/2406.08446v2">OLMES: A Standard for Language Model Evaluations</a></h4>
                 <p class="paper-meta">Gu and colleagues · 2024 preprint and NAACL Findings 2025 · Main reading</p>
                 <p>Shows how formatting, exemplars, normalization, and task formulation affect what an evaluation reveals. It is useful as an experimental playground for understanding model behavior.</p>
-                <p class="paper-route"><strong>Start with</strong> Section 2.1 and selected comparisons from Section 3. Pick one detail that the pair would not previously have expected to matter.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 2.1 and selected comparisons from Section 3. Pick one detail whose effect surprised your group.</p>
               </article>
               <article class="paper" id="e2">
                 <h4><a href="https://arxiv.org/html/2306.05685v4">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a></h4>
@@ -689,13 +694,13 @@
       <div class="container">
         <header class="section-heading">
           <p class="eyebrow">Participation</p>
-          <h2 id="participation-title">What each pair contributes</h2>
+          <h2 id="participation-title">What each group contributes</h2>
         </header>
         <div class="participation-grid">
           <article>
             <h3>Paper discussion</h3>
             <p>Explain the problem and the central idea through a figure, equation, or example. Say which result you found most revealing, what you tried, and what question you would investigate next.</p>
-            <p>Presenting pairs read deeply. Everyone else can read the abstract, a selected figure or section, and a short introduction from the presenters. Shared notes can capture the central idea, one thing to notice, and one discussion question.</p>
+            <p>Presenting groups read deeply. Everyone else can read the abstract, a selected figure or section, and a short introduction from the presenters. Shared notes can capture the central idea, one thing to notice, and one discussion question.</p>
           </article>
           <article>
             <h3>Experiment or implementation</h3>
@@ -703,7 +708,7 @@
           </article>
           <article>
             <h3>Short reflection</h3>
-            <p>Share a reflection with code or a notebook. About two pages or an annotated notebook is usually enough to capture the question, attempt, observation, and next idea. Both partners take part in the presentation and discussion.</p>
+            <p>Share a reflection with code or a notebook. About two pages or an annotated notebook is usually enough to capture the question, attempt, observation, and next idea. Everyone in the group takes part in the presentation and discussion.</p>
             <p>The emphasis is on understanding and the connection between the paper and the experiment. A clear account of an inconclusive result can demonstrate substantial learning.</p>
           </article>
         </div>
