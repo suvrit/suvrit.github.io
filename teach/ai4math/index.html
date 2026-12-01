@@ -101,8 +101,8 @@
           <li>
             <p class="day-label">Day 5</p>
             <h3>Defend a discovery</h3>
-            <p>Discuss an independent research experiment, attend Suvrit’s talk, and exchange project artifacts. Each team replays a result and explains its scope.</p>
-            <p class="day-pairs"><a href="#casebook">Research cases</a> · <a href="#instructor-talk">Instructor talk</a></p>
+            <p>Reconstruct a counterexample from Suvrit’s Count ex Machina archive, attend his talk on research-scale verification, and exchange project artifacts for replay.</p>
+            <p class="day-pairs"><a href="#casebook">Count ex Machina</a> · <a href="#instructor-talk">Instructor talk</a></p>
           </li>
         </ol>
       </div>
@@ -143,7 +143,7 @@
           <article class="pair">
             <p class="pair-label">F · Day 5</p>
             <h3><a href="#casebook">Discovery outside frontier labs</a></h3>
-            <p>Reconstruct one of the three academic experiments. Show the candidate representation, one comparison, and the mathematical argument needed to validate an output.</p>
+            <p>Choose one Count ex Machina case. State the conjecture as posed, explain how the witness meets its hypotheses, and have a classmate check the decisive inequality.</p>
           </article>
           <article class="pair">
             <p class="pair-label">G · Day 2, with seven pairs</p>
@@ -169,7 +169,7 @@
               <li><a href="#harness">Research harnesses</a></li>
               <li><a href="#optimization">Muon and matrix updates</a></li>
               <li><a href="#oracle-lower-bounds">Oracle lower bounds</a></li>
-              <li><a href="#casebook">Academic discovery cases</a></li>
+              <li><a href="#casebook">Count ex Machina</a></li>
               <li><a href="#formal-cases">Research-scale Lean</a></li>
               <li><a href="#instructor-talk">Instructor talk</a></li>
             </ul>
@@ -310,23 +310,27 @@ python3 magma_search.py replay run.json</code></pre>
             </section>
 
             <section class="reading-topic" id="casebook" aria-labelledby="casebook-title">
-              <h3 id="casebook-title">Discovery in working mathematics</h3>
-              <p class="topic-intro">Day 5 · Team F chooses one experiment. Everyone reads its problem statement and tries the accompanying check.</p>
-              <article class="paper" id="wagner">
-                <h4>A 19-vertex counterexample in spectral graph theory</h4>
-                <p>Wagner trains an edge-by-edge graph generator on its best samples. In §2.2, it finds a smaller witness to an already refuted conjecture about the spectral radius and matching number of a connected graph. Reconstruct the tree in Figure 4. Its two high-degree vertices cover every edge, and it has two disjoint edges. That settles the matching number. Can you certify the spectral radius √10 from the symmetry of the tree and check the strict inequality exactly?</p>
-                <p><a href="https://arxiv.org/pdf/2104.14516#page=5">Wagner, §2.2 and Figures 2–4</a></p>
+              <h3 id="casebook-title">Discovery outside frontier labs · Count ex Machina</h3>
+              <p class="topic-intro">Day 5 · Team F chooses one case from Suvrit Sra’s archive. Everyone reads its short note and brings the line in the proof where the conjecture fails. <a href="https://github.com/suvrit/count-ex-machina">Count ex Machina on GitHub</a> · <a href="https://arxiv.org/abs/2608.29595">Companion paper</a></p>
+              <article class="paper" id="coupon-collector">
+                <h4>Quantum coupon collection · Why does positivity fail at six?</h4>
+                <p>The scalar coupon collector’s expected waiting time is positive. Sra asked whether replacing each reciprocal in its inclusion–exclusion formula by a matrix inverse still gives a positive definite sum. The note proves positivity for up to five inputs. At six, matrices of the form <var>wuu</var><sup>T</sup> + <var>I</var>/100 yield a negative quadratic form along (4, 1, 3). Explain why each input is positive definite, then sum the 63 rational contributions to that quadratic form and check that the result lies between −96 and −95.</p>
+                <p>The archive credits the discovery to GPT Pro and records that the exact witnesses were re-derived later. Which numbers must a reader preserve to check the result independently? <a href="https://mathoverflow.net/q/263833">Original question</a> · <a href="https://suvrit.github.io/notes/countexes/quantum-coupon-collector.pdf">Four-page note</a> · <a href="https://github.com/suvrit/count-ex-machina/blob/635da722d12a630a7a1dfa64ac4a56566691f846/counterexamples/quantum-coupon-collector/artifacts/certificate.json">Exact witness</a></p>
               </article>
-              <article class="paper" id="tuples">
-                <h4>Searching for narrow admissible tuples</h4>
-                <p>Ellenberg, Fraser-Taliente, Harvey, Srivastava, and Sutherland evolve priority functions to build dense sets of integers. Their number-theory case asks for <var>k</var> distinct integers of small diameter that miss a residue class modulo every prime. Write the checker first. Why do the primes up to <var>k</var> suffice? Then read §3.2 and compare a learned priority with a greedy ordering at the same <var>k</var>. A successful tuple supplies an upper bound on the minimum diameter.</p>
-                <p><a href="https://arxiv.org/html/2503.11061v1#S3.SS2">Generative Modeling for Mathematical Discovery, §§2 and 3.2</a> · <a href="https://github.com/kitft/funsearch">Authors’ implementation and specifications</a></p>
+              <article class="paper" id="matrix-discrepancy">
+                <h4>Matrix discrepancy · How do you refute every possible constant?</h4>
+                <p>Bandeira’s variance-sensitive question asks whether signs can always be chosen so that the norm of the signed sum is at most a universal constant times the square root of the matrix variance. In the family recorded by Akbaş and Sra, there are <var>n</var> = 2<sup><var>m</var></sup> diagonal contractions of size <var>n</var> × <var>n</var>. Enumerate the signings at <var>m</var> = 3. Then use the diagonal coordinate indexed by the first <var>m</var> signs to explain why the ratio grows as (<var>m</var> − 1)/√(<var>m</var> + 1). Which step turns a finite experiment into a disproof for every constant?</p>
+                <p>The archive credits GPT-5.5 Pro with the construction. In presenting it, distinguish the variance-sensitive conjecture from the original √<var>n</var> discrepancy bound. <a href="https://suvrit.github.io/notes/countexes/variance-only-matrix-discrepancy.pdf">Three-page note</a> · <a href="https://arxiv.org/abs/2606.16005">Akbaş–Sra, Theorem A.1</a> · <a href="https://github.com/suvrit/count-ex-machina/tree/635da722d12a630a7a1dfa64ac4a56566691f846/counterexamples/variance-only-matrix-discrepancy">Construction and exact checker</a></p>
               </article>
-              <article class="paper" id="bijections">
-                <h4>How close is 13 out of 14 to a bijection?</h4>
-                <p>Jenne and collaborators evolve programs mapping Dyck paths to 321-avoiding permutations. At semilength four, one program reaches 13 of the 14 targets. Reconstruct its image and find the missing permutation or a collision. Compare it with the known bijection in Appendix A, then consider what a class-wide proof of invertibility would require. The area–bounce experiment in §3.3 gives a harder test of the same search design.</p>
-                <p><a href="https://arxiv.org/html/2511.20987v1#S3.SS2">Jenne et al., §3.2, Figure 2 and Appendix A</a> · <a href="https://proceedings.mlr.press/v334/jenne26a.html">Published paper</a></p>
+              <article class="paper" id="determinantal-entropy">
+                <h4>Determinantal entropy · Can a gap this small settle the sign?</h4>
+                <p>Lyons asked whether the Shannon entropy of the random subset selected by a determinantal process is midpoint-concave in its kernel. The archived witness uses two commuting five-point kernels with a common Fourier eigenbasis. The endpoint laws agree, yet their entropy exceeds the midpoint entropy by more than 2 × 10<sup>−10</sup>. Trace how the verifier computes all 32 subset probabilities in ℚ(√5), then bounds the logarithms rigorously. Which endpoint of the resulting gap interval settles the conjecture?</p>
+                <p>The archive credits GPT Astra (Pro) with the witness and OpenAI Codex with formalization and audit. <a href="https://rdlyons.pages.iu.edu/pdf/icm-pub.pdf#page=5">Lyons, Conjecture 2.6</a> · <a href="https://suvrit.github.io/notes/countexes/lyons-dpp-entropy-concavity.pdf">Five-page note</a> · <a href="https://github.com/suvrit/count-ex-machina/tree/635da722d12a630a7a1dfa64ac4a56566691f846/counterexamples/lyons-dpp-entropy-concavity">Interval checker and certificate</a></p>
               </article>
+              <div class="topic-practice">
+                <div><h4>Replay the witness</h4><p>Unpack the <a href="https://github.com/suvrit/count-ex-machina/archive/635da722d12a630a7a1dfa64ac4a56566691f846.zip">archive revision used here</a>. From its root, run <code>python3 counterexamples/quantum-coupon-collector/verify.py</code>. The other two cases have the same entry point in their linked directories. All three use Python’s standard library.</p></div>
+                <div><h4>Defend the conclusion</h4><p>Give another team the conjecture and the witness. Ask them to verify a hypothesis and recover the contradiction. For the coupon problem, try six identity matrices as a control. What makes the archived inputs behave differently? <a href="#project-countex">Search-and-certify project</a></p></div>
+              </div>
             </section>
 
             <section class="reading-topic" id="formal-cases" aria-labelledby="formal-cases-title">
@@ -406,7 +410,7 @@ python3 magma_search.py replay run.json</code></pre>
             <h3>Build a research agent for admissible tuples</h3>
             <div>
               <p>Use a fixed constructor and exact admissibility checker. Have a proposer revise a priority rule after seeing an archived rule and its score. Use a local model, cached proposals, or a handwritten mutation policy. Record parents, rejected duplicates, and checker calls.</p>
-              <p><strong>Demo.</strong> Ablate archive access with a fixed budget and seeds. Swap the winning tuple with another team, recheck its residue classes, and apply the winning rule at a held-out tuple size. <a href="#tuples">Tuples and reference harness</a></p>
+              <p><strong>Demo.</strong> Ablate archive access with a fixed budget and seeds. Swap the winning tuple with another team, recheck its residue classes, and apply the winning rule at a held-out tuple size. <a href="https://arxiv.org/html/2503.11061v1#S3.SS2">Admissible tuples, §3.2</a> · <a href="https://github.com/kitft/funsearch">Reference harness</a></p>
             </div>
           </article>
           <article id="project-optimization">
@@ -423,11 +427,11 @@ python3 magma_search.py replay run.json</code></pre>
               <p><strong>Demo.</strong> Exchange a transcript with another team. Prove the linear-in-dimension lower bound behind your checker, then trace one step in Kerger’s stronger argument that keeps multiple hard objectives consistent after further queries.</p>
             </div>
           </article>
-          <article id="project-graphs">
-            <h3>Find and certify a graph inequality violation</h3>
+          <article id="project-countex">
+            <h3>Search for a quantum coupon-collector counterexample</h3>
             <div>
-              <p>Reconstruct Wagner’s tree, then use an elite-sample policy to search over 19-vertex trees. Use the same candidate budget for a random-tree baseline. Save edge lists and objective values.</p>
-              <p><strong>Demo.</strong> Check one witness from scratch. Certify the matching number with a matching and matching-size vertex cover. Certify a strict spectral upper bound with a positive rational vector and componentwise inequalities. <a href="#wagner">Spectral graph experiment</a></p>
+              <p>Build a proposer for six 3 × 3 matrices using positive rational weights, small integer vectors, and a positive rational multiple of the identity. Score a candidate by the smallest eigenvalue of its alternating sum of inverses. Compare a local mutation of the vectors with random proposals under the same evaluation budget. Keep the archived witness as a test of your checker.</p>
+              <p><strong>Demo.</strong> Hand another team a candidate and an integer test vector. Their checker should reconstruct the inputs, verify positive definiteness, and evaluate the quadratic form over the rationals. Show that it accepts the archived witness and rejects six identity matrices. Report your search outcome even if the budget produces no new witness. <a href="#coupon-collector">Problem, proof, and exact witness</a></p>
             </div>
           </article>
         </div>
