@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A five-day TUM block seminar on building AI systems for mathematics, from training data and Lean verification to counterexample search, research agents, and optimization.">
+  <meta name="theme-color" content="#002b36">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI4Math | Seminar">
+  <meta property="og:description" content="Train a mathematical proposer, build a verifier, and measure what a research agent discovers.">
+  <meta property="og:image" content="https://suvrit.github.io/teach/ai4math/assets/e8-roots.webp">
+  <link rel="stylesheet" href="../llm-seminar/style.css">
+  <link rel="stylesheet" href="style.css">
+  <title>AI4Math | Seminar</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="https://suvrit.github.io/">
+        <span class="site-mark" aria-hidden="true"></span>
+        <span>Suvrit Sra <span class="site-area">/ Teaching</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#readings">Readings</a>
+        <a href="#projects">Projects</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero container" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">AI4Math · TUM block seminar</p>
+        <h1 id="page-title">AI for <em>Mathematics</em></h1>
+        <p class="hero-description">How do you train a model to propose mathematics, and how do you tell when it has found something? Build a system that learns from data, searches for candidates, and hands its best result to an independent checker.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#schedule">View schedule</a>
+          <a class="button button-secondary" href="#readings">Browse readings</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/e8-roots.webp" width="1440" height="1080" alt="Coxeter-plane projection of the 240 E₈ roots, forming eight rings of 30 points." fetchpriority="high">
+        <figcaption class="hero-caption">The E<sub>8</sub> roots in the Coxeter plane</figcaption>
+      </figure>
+    </section>
+
+    <div class="container">
+      <ul class="seminar-facts" role="list" aria-label="Seminar at a glance">
+        <li><span>Format</span><strong>Five-day block seminar</strong></li>
+        <li><span>Cohort</span><strong>12–14 students</strong></li>
+        <li><span>Assessment</span><a href="#participation">Presentation and project</a></li>
+      </ul>
+    </div>
+
+    <section class="section overview" id="overview" aria-labelledby="overview-title">
+      <div class="container split-section">
+        <header class="section-heading"><h2 id="overview-title">What makes a mathematical search learn?</h2></header>
+        <div class="overview-copy">
+          <p class="lead">Start with a conjecture about a binary operation. A search program can try millions of tables. One table and a few lines of arithmetic can settle the question. How should the program choose what to try next?</p>
+          <p>The class builds up that experiment together, from a source record and a baseline to a search policy with feedback. Teams then pursue a project of their own in formal proofs, finite structures, or optimization. On the final day, another team checks the result with your code and data.</p>
+          <p>Bring proof-reading experience and basic Python. Before the block, choose a <a href="#pairs">discussion assignment</a>, work through the short <a href="#lean-preparation">Lean primer</a>, and run the <a href="#counterexamples">countermodel starter</a> once. It uses Python’s standard library.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="container">
+        <header class="section-heading">
+          <h2 id="schedule-title">Five days in the lab</h2>
+          <p>Days 1–4 open with a 90-minute reading discussion and worked example. Reserve the afternoon for a two-hour build session and a short exchange of results. Day 5 brings the research cases, instructor talk, and project demonstrations together.</p>
+        </header>
+        <ol class="days" role="list">
+          <li>
+            <p class="day-label">Day 1</p>
+            <h3>Train a mathematical proposer</h3>
+            <p>Trace one training example from corpus to model update. Choose a project, freeze its test problems, and run a baseline.</p>
+            <p class="day-pairs"><a href="#training">Training guide</a></p>
+          </li>
+          <li>
+            <p class="day-label">Day 2</p>
+            <h3>Build a verifier</h3>
+            <p>Replay a Lean proof and inspect its axioms. Exchange a valid and a corrupted input with another team and record what your checker accepts.</p>
+            <p class="day-pairs"><a href="#verification">Data and verification</a></p>
+          </li>
+          <li>
+            <p class="day-label">Day 3</p>
+            <h3>Search for counterexamples</h3>
+            <p>Reproduce a published finite-algebra witness. Change the search policy and measure how many proposals it takes to find another.</p>
+            <p class="day-pairs"><a href="#counterexamples">Search lab and starter</a></p>
+          </li>
+          <li>
+            <p class="day-label">Day 4</p>
+            <h3>Run a research agent</h3>
+            <p>Connect proposal, evaluation, and memory. Compare two policies under one budget, then examine what a worst-case optimization estimate certifies.</p>
+            <p class="day-pairs"><a href="#harness">Research harnesses</a> · <a href="#optimization">Optimization</a></p>
+          </li>
+          <li>
+            <p class="day-label">Day 5</p>
+            <h3>Defend a discovery</h3>
+            <p>Discuss an independent research experiment, attend Suvrit’s talk, and exchange project artifacts. Each team replays a result and explains its scope.</p>
+            <p class="day-pairs"><a href="#casebook">Research cases</a> · <a href="#instructor-talk">Instructor talk</a></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section pairs" id="pairs" aria-labelledby="pairs-title">
+      <div class="container">
+        <header class="section-heading">
+          <h2 id="pairs-title">Student-led discussions</h2>
+          <p>For 12 students, use assignments A–F in pairs. At 13, the research-agent team has three roles covering proposal, evaluation, and experimental design. At 14, add assignment G. Each team has 20 minutes to teach one mechanism, followed by 10 minutes for the class to work an example.</p>
+        </header>
+        <div class="pair-grid">
+          <article class="pair">
+            <p class="pair-label">A · Day 1</p>
+            <h3><a href="#training">Mathematical training</a></h3>
+            <p>Follow one training example from raw document to tokens or reward. Work through one update and show how you would detect train–test overlap.</p>
+          </article>
+          <article class="pair">
+            <p class="pair-label">B · Day 2</p>
+            <h3><a href="#verification">Proof data and Lean</a></h3>
+            <p>Trace a proof state, its available premises, and an accepted tactic. Inspect the resulting theorem’s type and axioms.</p>
+          </article>
+          <article class="pair">
+            <p class="pair-label">C · Day 3</p>
+            <h3><a href="#counterexamples">Finite countermodels</a></h3>
+            <p>Derive the equations for a small algebra. Show which restrictions make a search feasible and which counterexamples those restrictions can miss.</p>
+          </article>
+          <article class="pair">
+            <p class="pair-label">D · Day 4</p>
+            <h3><a href="#harness">Research agents</a></h3>
+            <p>Walk through an actual parent, proposal, score, and archive update. Design an experiment that isolates the value of retaining search history.</p>
+          </article>
+          <article class="pair">
+            <p class="pair-label">E · Day 4</p>
+            <h3><a href="#optimization">Algorithm design and optimization</a></h3>
+            <p>Derive the one-step gradient bound or a small performance estimation problem. Compare two stepsize schedules and interpret a solver certificate.</p>
+          </article>
+          <article class="pair">
+            <p class="pair-label">F · Day 5</p>
+            <h3><a href="#casebook">Discovery outside frontier labs</a></h3>
+            <p>Reconstruct one of the three academic experiments. Show the candidate representation, one comparison, and the mathematical argument needed to validate an output.</p>
+          </article>
+          <article class="pair">
+            <p class="pair-label">G · Day 2, with seven pairs</p>
+            <h3><a href="#certificates">SAT certificates</a></h3>
+            <p>Encode a two-element operation table as clauses. Check a satisfying assignment or a proof of unsatisfiability, then explain the quantifiers in the original problem.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section readings" id="readings" aria-labelledby="readings-title">
+      <div class="container">
+        <header class="section-heading">
+          <h2 id="readings-title">Readings and experiments</h2>
+          <p>Presenters prepare the assigned excerpts and run one example. Everyone else reads the problem statement and the figure or theorem selected by the presenters. The linked code and data let each team follow the evidence back to its source.</p>
+        </header>
+        <div class="reading-layout">
+          <nav class="reading-nav" aria-label="Reading topics">
+            <ul role="list">
+              <li><a href="#training">Training a math model</a></li>
+              <li><a href="#verification">Proof data and verification</a></li>
+              <li><a href="#counterexamples">Counterexample search</a></li>
+              <li><a href="#harness">Research harnesses</a></li>
+              <li><a href="#optimization">Optimization</a></li>
+              <li><a href="#casebook">Academic discovery cases</a></li>
+              <li><a href="#formal-cases">Research-scale Lean</a></li>
+              <li><a href="#instructor-talk">Instructor talk</a></li>
+            </ul>
+          </nav>
+          <div class="reading-topics">
+
+            <section class="reading-topic" id="training" aria-labelledby="training-title">
+              <h3 id="training-title">Day 1 · How do you train a model to do mathematics?</h3>
+              <article class="paper">
+                <h4>Choose a corpus and a training objective</h4>
+                <p>Read how Llemma continues next-token pretraining on an existing code model. Trace how arXiv papers, OpenWebMath pages and AlgebraicStack code enter Proof-Pile-2. Which would teach a model mathematical notation? Which contains examples of the next tactic in a proof? Bring a proposed held-out set. Record the sources and versions, group near-duplicate problems before splitting, and explain how a worked solution on another website could leak into training. <a href="https://arxiv.org/html/2310.10631#S2">Llemma, §§2.1–2.2</a> · <a href="https://arxiv.org/html/2310.10631#S3.SS5">Overlap analysis, §3.5</a></p>
+              </article>
+              <article class="paper">
+                <h4>Move from worked solutions to verifier feedback</h4>
+                <p>In supervised fine-tuning, the target is a demonstration. In group-relative policy optimization (GRPO), the model samples several solutions to one question and updates its policy using their relative rewards. Work through four samples with rewards 0, 0, 1, 1. What training signal remains if all four receive the same reward? Identify where a learned outcome scorer, human step labels or an executable final-answer checker could enter the loop. <a href="https://arxiv.org/html/2402.03300v3">DeepSeekMath, §§3.1 and 4.1.1–4.1.2</a> · <a href="https://arxiv.org/html/2503.24290v1#S2.SS1.SSS2">Optional · Open-Reasoner-Zero, §2.1.2</a></p>
+              </article>
+              <div class="topic-practice">
+                <div><h4>Close the training loop</h4><p>Sketch one round of expert iteration. Generate several attempts per training problem, keep solutions accepted by a checker, and use those as new supervised targets. Compare the updated model with its frozen parent on fresh problems at the same sampling budget. What happens to problems for which the parent never succeeds? Compare this loop with a prover that learns to repair a failed proof from Lean’s error message. <a href="https://arxiv.org/html/2508.03613v1#S2.SS4">Goedel-Prover-V2, §§2.1 and 2.4</a></p></div>
+                <div><h4>Rerank on a laptop</h4><p>Stream a small slice of the scored PRM800K release. For each problem, give both selectors the same eight candidates. Pick one by <code>orm_score</code> (outcome) and one by <code>prm_score</code> (process). Reveal <code>is_correct</code> after selection. Report selection accuracy, how often the pool contained a correct answer, and one disagreement you can explain from the written steps. Which part could improve while the generator stays frozen? <a href="https://github.com/openai/prm800k#scored-samples">Scored samples and evaluator</a> · <a href="https://arxiv.org/abs/2305.20050">Lightman et al., Figure 3</a></p></div>
+              </div>
+            </section>
+
+            <section class="reading-topic" id="verification" aria-labelledby="verification-title">
+              <h3 id="verification-title">Day 2 · What does the verifier establish?</h3>
+              <article class="paper">
+                <h4>What counts as one training example?</h4>
+                <p>Inspect a record from two of these releases. Save its source, revision, license or usage terms, and the identifier used to keep related examples in the same split.</p>
+                <dl class="data-sources">
+                  <div><dt><a href="https://huggingface.co/datasets/EleutherAI/proof-pile-2">Proof-Pile-2</a></dt><dd>A document or source file supplies next-token targets. Identify its subcorpus and look for duplicated text across sources.</dd></div>
+                  <div><dt><a href="https://github.com/openai/prm800k">PRM800K</a></dt><dd>A problem, attempted solution, and human ratings of individual steps can supervise a process verifier. Keep all attempts at a problem together.</dd></div>
+                  <div><dt><a href="https://github.com/lean-dojo/ReProver">LeanDojo Benchmark 4</a></dt><dd>A proof state, tactic, and accessible declarations supervise search. Pin the library commit and exclude premises unavailable at that point in the file.</dd></div>
+                  <div><dt><a href="https://github.com/teorth/equational_theories">Equational Theories Project</a></dt><dd>A pair of laws and a proof or countermodel give a labeled implication. Two operation tables related by relabeling can encode the same witness.</dd></div>
+                </dl>
+              </article>
+              <article class="paper">
+                <h4>Turn a proof library into a search environment</h4>
+                <p>Trace one ReProver step from a Lean goal through accessible premises, a generated tactic and Lean’s reply. The supervised tactic generator stays fixed during best-first search. Explain how the search can improve its chance of completing the proof by spending more tactic calls. Compare the random split with <code>novel_premises</code>, where each test proof uses a premise never used in training proofs. Why can a premise still be available at test time? <a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/4441469427094f8873d0fecb0c4e1cee-Paper-Datasets_and_Benchmarks.pdf">LeanDojo, Figure 1, §§4–5 and Appendix D, Table C (Lean 4)</a></p>
+              </article>
+              <article class="paper" id="certificates">
+                <h4>Check a proof term and a SAT certificate</h4>
+                <p>Run <code>#print axioms</code> on a named Lean theorem. Replace a supporting lemma’s proof with <code>sorry</code> and check the theorem again. Explain why <code>sorryAx</code> appears transitively. Compare the formal hypotheses with the intended mathematical statement. Which hypothesis could you strengthen to make the formal theorem easier to prove? <a href="https://lean-lang.org/doc/reference/latest/Axioms/">Lean reference, “Displaying Axiom Dependencies”</a></p>
+                <pre><code>theorem diag {α : Type} (op : α → α → α)
+    (h : ∀ x y, x = op x y) : ∀ x, x = op x x :=
+  fun x =&gt; h x x
+
+#print axioms diag</code></pre>
+                <p>Try this proof of E4 ⇒ E3 in the <a href="https://live.lean-lang.org/">Lean playground</a>. Which instantiation of the premise closes the goal? For a research-scale example, inspect the hypotheses of the <a href="#sphere-packing">Cohn–Elkies bound</a>.</p>
+                <p>Follow a SAT solver’s refutation through GRAT’s unverified converter to its verified checker. Identify the formula that the checker receives and the mathematical reduction that produced it. A satisfying assignment can be checked clause by clause. A verified refutation proves the given formula unsatisfiable. If it encodes magmas of order two, how far does that conclusion extend? <a href="https://satcompetition.github.io/2024/downloads/checkers/grat.pdf">Lammich, §§I and III.A, including the UNSAT example</a></p>
+              </article>
+            </section>
+
+            <section class="reading-topic" id="counterexamples" aria-labelledby="counterexamples-title">
+              <h3 id="counterexamples-title">Day 3 · Finding and checking counterexamples</h3>
+              <article class="paper">
+                <h4><a href="https://arxiv.org/html/2512.07087v1#S5.SS2">The Equational Theories Project</a></h4>
+                <p class="paper-meta">Equational Theories Project contributors · 2025 · §§5.1–5.2, Example 5.2</p>
+                <p>A magma has one binary operation ⋄. Does E1286, <i>x</i> = <i>y</i> ⋄ (((<i>x</i> ⋄ <i>y</i>) ⋄ <i>x</i>) ⋄ <i>y</i>), force idempotence, <i>x</i> ⋄ <i>x</i> = <i>x</i>? Derive the two coefficient congruences for <i>x</i> ⋄ <i>y</i> = <i>ax</i> + <i>by</i> modulo 11. Compare 121 coefficient pairs with 11<sup>121</sup> operation tables. Which models does this restriction exclude? <a href="https://teorth.github.io/equational_theories/fme/">Finite Magma Explorer</a></p>
+              </article>
+              <article class="paper">
+                <h4>Lab · Reproduce the order-eleven witness</h4>
+                <p>First check the two-element left projection <i>x</i> ⋄ <i>y</i> = <i>x</i>. It satisfies E4 (<i>x</i> = <i>x</i> ⋄ <i>y</i>) and violates E5 (<i>x</i> = <i>y</i> ⋄ <i>x</i>) at (0, 1). Then download the <a href="labs/magma_search.py" download>Python starter</a> and run these commands from its directory.</p>
+                <pre><code>python3 magma_search.py search E1286 E3 --order 11 \
+  --strategy affine --budget 121 &gt; run.json
+python3 magma_search.py replay run.json</code></pre>
+                <p>On proposal 19 the search finds <i>a</i> = 1, <i>b</i> = 7. Replay checks all 121 premise assignments and the submitted failure, 1 ⋄ 1 = 8. Change the valuation to zero and explain the rejection. <code>unknown</code> records an exhausted search budget or family.</p>
+              </article>
+              <article class="paper">
+                <h4>Does learning from near misses help?</h4>
+                <p>At order three, E4 fixes all nine table entries. Uniform sampling hits that table with probability 3<sup>−9</sup> per proposal. The <code>elite</code> policy keeps the four best tables from each batch of 16 and uses their entries to update its sampling probabilities. Run each policy with seeds 3, 7, and 11. Count an unfinished run at its full budget.</p>
+                <pre><code>python3 magma_search.py search E4 E5 --order 3 \
+  --strategy elite --seed 7 --budget 2000</code></pre>
+                <p>With the starter, seed 7 yields a witness on proposal 293. Uniform search exhausts all 2,000 proposals at that seed. Use the other seeds to estimate variability. Which kind of equation would make independent probabilities for each cell a poor model?</p>
+              </article>
+              <article class="paper">
+                <h4>Library lookup and finite-model search</h4>
+                <p>Query <a href="https://houseofgraphs.org/">House of Graphs</a> for a triangle-free graph of chromatic number four. How could a classmate verify both properties from the exported graph? Contrast a missing database match with <a href="https://www.cs.unm.edu/~mccune/prover9/manual/2009-11A/mace4.html">Mace4</a> exhausting every model at a specified finite order. State the scope of each conclusion.</p>
+              </article>
+            </section>
+
+            <section class="reading-topic" id="harness" aria-labelledby="harness-title">
+              <h3 id="harness-title">How a research agent chooses its next experiment</h3>
+              <p class="topic-intro">Day 4 · Team D</p>
+              <article class="paper">
+                <h4><a href="https://arxiv.org/html/2509.19349v1#S3">ShinkaEvolve</a> and <a href="https://arxiv.org/html/2601.16175v1#S3">Learning to Discover at Test Time</a></h4>
+                <p class="paper-meta">Lange, Imajuku and Cetin · Yuksekgonul et al. · Search architecture and test-time training</p>
+                <p>Read ShinkaEvolve §§3.1–3.3. Follow one program from the archive through parent selection, mutation, novelty screening and evaluation. Which parts of the search retain information when the model weights stay fixed? Presenters also read TTT-Discover §§3.2 and 4.1.1, where rewards from the current problem update the model weights. Explain why rewarding the strongest attempts changes what the model learns when the goal is a single improved construction.</p>
+              </article>
+              <article class="paper">
+                <h4>Build one iteration you can replay</h4>
+                <p>Keep the problem and checker fixed. Select a parent, ask a proposer for a revision, run the evaluator under a time limit, then decide whether to retain the candidate. Log the parent ID, proposal or prompt, model version, score, feasibility, and rejection reason. Save the best construction with its inputs so a second team can check it without invoking the proposer. <a href="https://github.com/SakanaAI/ShinkaEvolve">ShinkaEvolve implementation</a> · <a href="https://github.com/test-time-training/discover">TTT-Discover implementation</a></p>
+              </article>
+              <div class="topic-practice">
+                <div><h4>Compare</h4><p>Start both searches from the same packing of 26 circles. Give one proposer its original prompt each time and the other its best feasible parent. Fix the model, token limit, seeds and number of proposals. Plot best feasible sum of radii against calls, count rejected candidates and replay the winner through an independent overlap and boundary check. <a href="https://github.com/SakanaAI/ShinkaEvolve/tree/main/examples/circle_packing">Seed program and evaluator</a>.</p></div>
+                <div><h4>Optional</h4><p>Read TTT-Discover §4.5. Which ablation could distinguish an archive effect from a weight update? Trace how the authors score their Erdős minimum-overlap construction. <a href="https://test-time-training.github.io/discover/">Results and verification notebook</a>.</p></div>
+              </div>
+              <details class="topic-notes">
+                <summary>What changes when the agent writes an informal proof?</summary>
+                <p>In Aletheia, a generator drafts a proof, a verifier critiques it, and a reviser can try again. Inspect Figures 1 and 4. A cited paper exists, but does it contain the theorem the draft needs? Assign one student to check the source, then decide when the agent should return an unresolved problem. Identify a claim in the draft that could be handed to Lean or to an exact computational checker. <a href="https://arxiv.org/html/2602.10177v1#S2">Aletheia, §§2.1–2.3</a></p>
+              </details>
+            </section>
+
+            <section class="reading-topic" id="optimization" aria-labelledby="optimization-title">
+              <h3 id="optimization-title">Optimizing an optimization algorithm</h3>
+              <p class="topic-intro">Day 4 · Team E</p>
+              <article class="paper">
+                <h4><a href="https://arxiv.org/html/2309.16530v1">Silver Stepsize Schedule for Smooth Convex Optimization</a></h4>
+                <p class="paper-meta">Jason Altschuler and Pablo Parrilo · Required theorem and executable example</p>
+                <p>Read Theorem 1.1 and §2. How can occasional long steps accelerate plain gradient descent? Write out the first three stepsizes. In PEPit, identify the gradient updates, the unit bound on initial distance to a minimizer, and the final objective gap. The inner semidefinite program estimates the worst gap over smooth convex functions. Your outer search chooses a schedule to minimize that value. <a href="https://pepit.readthedocs.io/en/latest/_modules/PEPit/examples/unconstrained_convex_minimization/gradient_descent_silver_stepsize_convex.html">PEPit implementation</a> · <a href="https://arxiv.org/abs/2201.04040">PEPit paper</a>.</p>
+              </article>
+              <div class="topic-practice">
+                <div><h4>Test</h4><p>Set the smoothness constant to one. At horizons three and seven, compare unit steps, silver steps and eight proposed schedules per horizon. Replace the list <code>h</code> for each schedule. The example’s <code>theoretical_tau</code> formula applies only to the silver schedule. Record the primal example, dual estimate, and solver residuals for the winner. What evidence would justify a bound at the next horizon?</p></div>
+                <div><h4>Optional</h4><p>Read §3 on recursively combining certificates. Identify the joining step and the interpolation inequalities that let two shorter runs certify a longer one. <a href="https://web.mit.edu/parrilo/www/pubs/talkfiles/SilverStepsizes.pdf">Authors’ talk slides</a>.</p></div>
+              </div>
+            </section>
+
+            <section class="reading-topic" id="casebook" aria-labelledby="casebook-title">
+              <h3 id="casebook-title">Discovery in working mathematics</h3>
+              <p class="topic-intro">Day 5 · Team F chooses one experiment. Everyone reads its problem statement and tries the accompanying check.</p>
+              <article class="paper" id="wagner">
+                <h4>A 19-vertex counterexample in spectral graph theory</h4>
+                <p>Wagner trains an edge-by-edge graph generator on its best samples. In §2.2, it finds a smaller witness to an already refuted conjecture about the spectral radius and matching number of a connected graph. Reconstruct the tree in Figure 4. Its two high-degree vertices cover every edge, and it has two disjoint edges. That settles the matching number. Can you certify the spectral radius √10 from the symmetry of the tree and check the strict inequality exactly?</p>
+                <p><a href="https://arxiv.org/pdf/2104.14516#page=5">Wagner, §2.2 and Figures 2–4</a></p>
+              </article>
+              <article class="paper" id="tuples">
+                <h4>Searching for narrow admissible tuples</h4>
+                <p>Ellenberg, Fraser-Taliente, Harvey, Srivastava, and Sutherland evolve priority functions to build dense sets of integers. Their number-theory case asks for <var>k</var> distinct integers of small diameter that miss a residue class modulo every prime. Write the checker first. Why do the primes up to <var>k</var> suffice? Then read §3.2 and compare a learned priority with a greedy ordering at the same <var>k</var>. A successful tuple supplies an upper bound on the minimum diameter.</p>
+                <p><a href="https://arxiv.org/html/2503.11061v1#S3.SS2">Generative Modeling for Mathematical Discovery, §§2 and 3.2</a> · <a href="https://github.com/kitft/funsearch">Authors’ implementation and specifications</a></p>
+              </article>
+              <article class="paper" id="bijections">
+                <h4>How close is 13 out of 14 to a bijection?</h4>
+                <p>Jenne and collaborators evolve programs mapping Dyck paths to 321-avoiding permutations. At semilength four, one program reaches 13 of the 14 targets. Reconstruct its image and find the missing permutation or a collision. Compare it with the known bijection in Appendix A, then consider what a class-wide proof of invertibility would require. The area–bounce experiment in §3.3 gives a harder test of the same search design.</p>
+                <p><a href="https://arxiv.org/html/2511.20987v1#S3.SS2">Jenne et al., §3.2, Figure 2 and Appendix A</a> · <a href="https://proceedings.mlr.press/v334/jenne26a.html">Published paper</a></p>
+              </article>
+            </section>
+
+            <section class="reading-topic" id="formal-cases" aria-labelledby="formal-cases-title">
+              <h3 id="formal-cases-title">Inside a research-scale Lean proof</h3>
+              <p class="topic-intro">Companions for Day 2 and the final discussion. For a close reading, choose one declaration and trace the hypotheses to the mathematical statement.</p>
+              <article class="paper" id="sphere-packing">
+                <h4>Why is E<sub>8</sub> optimal?</h4>
+                <p>Trace the Cohn–Elkies upper bound from the Fourier sign conditions to the packing-density inequality. Identify what the E<sub>8</sub> lattice contributes to equality and where Viazovska’s auxiliary function enters. Hariharan and collaborators describe the division of formalization work between mathematicians and Gauss.</p>
+                <p><a href="https://arxiv.org/abs/2604.23468">Progress in Formalizing Sphere Packing in Dimension 8</a> · <a href="https://thefundamentaltheor3m.github.io/Sphere-Packing-Lean/blueprint/sect0003.html">Cohn–Elkies blueprint</a></p>
+              </article>
+              <article class="paper" id="fermat">
+                <h4>How does Fermat’s Last Theorem assemble?</h4>
+                <p>Start at the final Lean declaration. Locate the split between the large-prime argument and earlier regular-prime results. Follow one branch and identify an imported mathematical theorem it uses.</p>
+                <p><a href="https://xenaproject.wordpress.com/2026/09/04/flt-anthropic-has-beaten-me-to-it/">Kevin Buzzard’s mathematical account</a> · <a href="https://github.com/anthropics/fermats-last-theorem/blob/main/Theorems/Thm_fermat_last_theorem.lean#L551">Final Lean declaration</a></p>
+              </article>
+              <details class="topic-notes">
+                <summary>Four further cases by mathematical field</summary>
+                <ul>
+                  <li id="anchored-gda"><strong>Minimax optimization.</strong> Trace the anchor through the update and the last-iterate squared gradient bound. <a href="https://arxiv.org/html/2604.03782v1#S3">Surina et al., §3</a> · <a href="https://github.com/google-deepmind/alphaproof-nexus-results/blob/main/APNOutputs/AICollaborator/Optimization/LastIterateConvergence.lean">Lean proof</a></li>
+                  <li id="unit-distances"><strong>Discrete geometry.</strong> Identify the construction that turns arithmetic data into many unit distances in the plane. <a href="https://arxiv.org/html/2605.20695v1">Alon et al., §§1.2 and 2.1</a> · <a href="https://lean-lang.org/eval/problems/erdos_unit_distance_conjecture_false/">Formal statement</a></li>
+                  <li id="jacobian"><strong>Algebraic geometry.</strong> Check the collision in a polynomial map with constant nonzero Jacobian determinant. <a href="https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/">Tao’s exposition</a> · <a href="https://github.com/alerad/alpoge-lean/blob/main/Alpoge/FormalConjectures.lean">Lean refutation</a></li>
+                  <li id="matrix-multiplication"><strong>Algebraic complexity.</strong> What computational model appears in the formal exponent statement, and where does the seed tensor enter the upper bound? <a href="https://eccc.weizmann.ac.il/report/2026/281/">Shpilka’s exposition</a> · <a href="https://github.com/openai/math/blob/main/lean/docs/107.md">Lean scope note</a></li>
+                </ul>
+              </details>
+            </section>
+
+            <section class="reading-topic" id="instructor-talk" aria-labelledby="instructor-title">
+              <h3 id="instructor-title">What has actually been checked?</h3>
+              <p class="topic-intro">Instructor talk · Suvrit Sra · Day 5</p>
+              <article class="paper">
+                <h4>OpenAI’s October mathematics release</h4>
+                <p>The initial archive grouped 722 manuscripts into 372 result families. Pick one family. Follow its paper statement into the Lean scope note and revision history. For the forced Navier–Stokes example, compare the derivative count in one written estimate with the hypotheses of its formal counterpart. What conclusion does that local comparison justify?</p>
+                <p><a href="https://openai.com/index/sharing-ai-progress-in-mathematics/">Release and research protocol</a> · <a href="https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/README.md#navigating-the-collection">Original archive</a> · <a href="https://github.com/openai/math/blob/main/lean/docs/266.md">Example scope note</a> · <a href="https://github.com/openai/math/blob/main/history.md">Revisions</a></p>
+                <p id="navier-stokes"><a href="https://arxiv.org/html/2610.08144v1#S3.SS1">Bastounis, Circelli and Hansen, §3.1</a> · <a href="https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/SmoothFamilyTorusInverse.lean#L1059-L1080">Pinned Lean estimate</a></p>
+              </article>
+              <article class="paper">
+                <h4>Alpöge’s Lean proof of RH and Dirichlet GRH</h4>
+                <p>Read the first page of Alpöge’s note alongside Andrew Sutherland’s verification log for the original proof. Pick one of the five headline theorems. Explain in mathematical terms what statement comparison, an axiom audit, and independent kernel replay each contribute. Where does a reader still need an explanation of the proof?</p>
+                <p><a href="https://alpo.ge/remark.pdf">Alpöge’s note</a> · <a href="https://math.mit.edu/~drew/grh/">Sutherland’s verification files and checks</a> · <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean and Mathlib statement on RH</a></p>
+              </article>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-heading">
+          <h2 id="projects-title">Build a small research system</h2>
+          <p>Choose one project per team. Several teams can take the same brief with different problems or policies. Start with a baseline on Day 1, get a checker working on Day 2, spend Days 3–4 on comparisons, and hand the final artifact to a classmate on Day 5.</p>
+        </header>
+        <div class="project-list">
+          <article id="project-retriever">
+            <h3>Train a Lean premise selector</h3>
+            <div>
+              <p>Take a slice of LeanDojo Benchmark 4. For each proof state, form a positive pair with a used premise and negative pairs with other accessible declarations. Fit a small logistic ranker on token overlap and identifiers. Reserve entire files for evaluation.</p>
+              <p><strong>Demo.</strong> Compare top-five recall with a lexical baseline on the same candidate sets. Replay a tactic using a retrieved lemma and show a goal where even the right premise leaves work to do. <a href="#verification">Proof data and verification</a></p>
+            </div>
+          </article>
+          <article id="project-verifier">
+            <h3>Learn which solution to keep</h3>
+            <div>
+              <p>Use a problem-grouped slice of PRM800K step labels to fit a lightweight step classifier. Aggregate step scores into a solution score. Compare your verifier with a released outcome scorer on the same held-out candidate pools.</p>
+              <p><strong>Demo.</strong> Plot selection accuracy and oracle coverage at pools of 1, 4 and 8. Bring one highly ranked incorrect solution, the first flawed step, and an explanation of how the aggregation treated it. <a href="#training">Scored solutions and labels</a></p>
+            </div>
+          </article>
+          <article id="project-countermodels">
+            <h3>Discover a finite countermodel</h3>
+            <div>
+              <p>Extend the starter with a family of operations or a policy of your own. Choose two implication queries before tuning. Use a separate checker for the premise and a falsifying assignment for the conclusion.</p>
+              <p><strong>Demo.</strong> Compare with uniform proposals over several recorded seeds at equal budgets. Replay your best witness, corrupt one entry or valuation, and explain an unknown outcome within its search space. <a href="#counterexamples">Countermodel starter</a></p>
+            </div>
+          </article>
+          <article id="project-harness">
+            <h3>Build a research agent for admissible tuples</h3>
+            <div>
+              <p>Use a fixed constructor and exact admissibility checker. Have a proposer revise a priority rule after seeing an archived rule and its score. Use a local model, cached proposals, or a handwritten mutation policy. Record parents, rejected duplicates, and checker calls.</p>
+              <p><strong>Demo.</strong> Ablate archive access with a fixed budget and seeds. Swap the winning tuple with another team, recheck its residue classes, and apply the winning rule at a held-out tuple size. <a href="#tuples">Tuples and reference harness</a></p>
+            </div>
+          </article>
+          <article id="project-optimization">
+            <h3>Search for a gradient stepsize schedule</h3>
+            <div>
+              <p>At three and seven steps, search a small family of positive stepsizes using the PEPit example. Keep the smoothness constant, distance bound, criterion, and evaluation budget fixed. Compare unit and silver steps.</p>
+              <p><strong>Demo.</strong> Present the worst-case numerical estimates and solver residuals. Use an explicit quadratic to demonstrate a lower bound, then identify the certificate needed for a rigorous upper bound. <a href="#optimization">Optimization experiment</a></p>
+            </div>
+          </article>
+          <article id="project-graphs">
+            <h3>Find and certify a graph inequality violation</h3>
+            <div>
+              <p>Reconstruct Wagner’s tree, then use an elite-sample policy to search over 19-vertex trees. Use the same candidate budget for a random-tree baseline. Save edge lists and objective values.</p>
+              <p><strong>Demo.</strong> Check one witness from scratch. Certify the matching number with a matching and matching-size vertex cover. Certify a strict spectral upper bound with a positive rational vector and componentwise inequalities. <a href="#wagner">Spectral graph experiment</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section participation" id="participation" aria-labelledby="participation-title">
+      <div class="container">
+        <header class="section-heading"><h2 id="participation-title">What counts toward a pass</h2></header>
+        <div class="participation-grid">
+          <article><h3>Teach one mechanism</h3><p>Every student speaks in the team’s paper discussion. Work through one update, search decision, or certificate on a concrete input. Give the class the source and an example they can try.</p></article>
+          <article><h3>Demonstrate the system</h3><p>Each team has ten minutes to show a run, a budget-matched baseline, and a failure or inconclusive result. Another team replays one artifact. Each student explains one implementation decision and its mathematical consequences.</p></article>
+          <article><h3>Leave a reproducible record</h3><p>Within a week of the block, submit code, a run command, pinned inputs, seeds, and a two-page report. Document the checker, evaluation budget, individual contributions, and the strongest mathematical claim supported by the experiment. A well-explained negative result can earn a pass.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section resources" id="resources" aria-labelledby="resources-title">
+      <div class="container">
+        <header class="section-heading">
+          <h2 id="resources-title">Practical references</h2>
+        </header>
+        <div class="resource-list">
+          <article class="resource" id="lean-preparation">
+            <h3>Lean preparation</h3>
+            <p>Work through <a href="https://leanprover-community.github.io/mathematics_in_lean/C02_Basics.html#calculating">calculating</a> and <a href="https://leanprover-community.github.io/mathematics_in_lean/C03_Logic.html#conjunction-and-iff">conjunction and iff</a> in <cite>Mathematics in Lean</cite>. Try one example in the <a href="https://live.lean-lang.org/">Lean playground</a>.</p>
+          </article>
+          <article class="resource">
+            <h3>Formal statements and proof search</h3>
+            <p>Use slides 12–17 of <a href="https://web.stanford.edu/class/math289/lean_otis.pdf">Otis Chodosh’s Stanford lecture</a> to practice inspecting domains, hypotheses, and definitions. <a href="https://leanprover-community.github.io/mathlib4_docs/">Mathlib documentation</a> helps find the declarations behind them. For the retrieval and proof-search pipeline, follow the <a href="https://leanmachinelearning.org/icml-tutorial/">ICML tutorial slides on machine learning for theorem proving</a>.</p>
+          </article>
+          <article class="resource">
+            <h3>Proof search and mathematical practice</h3>
+            <p><a href="https://www.julian.ac/blog/2025/11/13/alphaproof-paper/">Schrittwieser’s AlphaProof walkthrough</a> explains search over proof states. <a href="https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf">Tao’s ICM slides</a>, pp. 17–30, connect verification to mathematical practice. <a href="https://www.youtube.com/watch?v=M0--ZH1lOzg">Watch the lecture</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">AI4Math</p>
+        <p>Suvrit Sra · TUM</p>
+      </div>
+      <nav class="footer-links" aria-label="Related pages">
+        <a href="https://suvrit.github.io/">Teaching home</a>
+        <a href="../llm-seminar/index.html">Building LLMs seminar</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

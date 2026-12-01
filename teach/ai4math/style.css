@@ -1,0 +1,125 @@
+body { overflow-wrap: break-word; }
+
+.hero h1 {
+  font-size: clamp(3.35rem, 6.05vw, 6.1rem);
+  line-height: 0.94;
+}
+
+.hero h1 em { margin-top: 0.12em; }
+.hero-art { position: relative; }
+.hero-art img { object-position: center; }
+
+.hero-caption {
+  position: absolute;
+  right: 1.15rem;
+  bottom: 0.9rem;
+  margin-left: 1.15rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.days .day-pairs { min-width: 0; }
+
+.data-sources { margin-top: 0.9rem; }
+.data-sources > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.4fr) minmax(0, 1fr);
+  gap: 0.3rem 1rem;
+  padding-block: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+.data-sources dt { font-weight: 650; }
+.data-sources dd { margin: 0; }
+.paper pre {
+  margin-block: 0.8rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--green);
+  background: var(--page);
+  color: var(--ink);
+  line-height: 1.55;
+}
+.paper pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 34rem) {
+  .data-sources > div { grid-template-columns: 1fr; }
+}
+.reading-topic { scroll-margin-top: 2rem; }
+.project-list article:target { outline: 2px solid currentColor; outline-offset: 4px; }
+.project-list article p + p { margin-top: 0.45rem; }
+.project-list article strong { color: var(--ink); }
+.resource h3 { margin-bottom: 0.55rem; font-size: 1.12rem; }
+
+@media (max-width: 66rem) {
+  .days { grid-template-columns: 1fr; }
+  .days li { grid-template-columns: 4rem minmax(0, 0.75fr) minmax(0, 1.25fr); }
+  .days .day-pairs { grid-column: 3; }
+}
+
+@media (max-width: 50rem) {
+  .hero h1 em { display: block; }
+  .hero-art img { aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 34rem) {
+  .hero h1 { font-size: clamp(2.85rem, 10.5vw, 4.3rem); }
+  .days li { grid-template-columns: 3.25rem minmax(0, 1fr); }
+  .days .day-pairs { grid-column: 2; }
+}
+
+@media screen {
+  :root {
+    color-scheme: dark;
+    --accent: #ff967a;
+    --accent-hover: #ffb39e;
+    --accent-ink: #271412;
+    --focus: #eeb86b;
+    --schedule-background: #281e29;
+    --schedule-line: #745357;
+    --control-line: #a97972;
+
+    /* Color roles in the shared seminar stylesheet. */
+    --page: #002b36;
+    --white: #073642;
+    --ink: #eee8d5;
+    --muted: #acbfbe;
+    --green: var(--accent);
+    --forest: #a96155;
+    --line: #3c5962;
+    --sage: #113d49;
+    --lime: var(--accent-hover);
+  }
+
+  :focus-visible { outline-color: var(--focus); }
+  .skip-link { color: var(--ink); }
+  .site-mark { background: #281c25; }
+  .site-mark::after { background: var(--accent); }
+
+  .button-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .button-primary:hover {
+    border-color: var(--accent-hover);
+    background: var(--accent-hover);
+    color: var(--accent-ink);
+  }
+
+  .button-secondary { border-color: var(--control-line); }
+
+  .hero-art { background: #201820; }
+  .hero-art img { filter: grayscale(1) sepia(1) hue-rotate(325deg) saturate(1.75); }
+  .hero-caption { background: #281c25; color: var(--ink); }
+
+  .schedule { background: var(--schedule-background); color: var(--ink); }
+  .schedule .section-heading h2 + p,
+  .days li > p:not(.day-label) { color: #dec6c0; }
+  .schedule :focus-visible { outline-color: var(--focus); }
+  .days, .days li + li { border-color: var(--schedule-line); }
+
+  .paper:target, .pair:target, .resource:target, .topic-practice:target,
+  .project-list article:target { outline-color: var(--accent); }
+}
