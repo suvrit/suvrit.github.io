@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A five-day seminar on how language models are built. Research readings, a shared model build, and small experiments for six student pairs.">
+  <meta name="theme-color" content="#f5f6ef">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Building LLMs | Seminar">
+  <meta property="og:description" content="Research readings and small projects on the language model lifecycle.">
+  <meta property="og:image" content="https://suvrit.github.io/teach/llm-seminar/assets/token-stacks.webp">
+  <link rel="canonical" href="https://suvrit.github.io/teach/llm-seminar/">
+  <link rel="stylesheet" href="style.css">
+  <title>Building LLMs | Seminar</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="https://suvrit.github.io/">
+        <span class="site-mark" aria-hidden="true"></span>
+        <span>Suvrit Sra <span class="site-area">/ Teaching</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#readings">Readings</a>
+        <a href="#projects">Projects</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero container" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="hero-dot" aria-hidden="true"></span> Seminar reading and exploration guide</p>
+        <h1 id="page-title">Building <em>LLMs</em></h1>
+        <p class="hero-description">How does a collection of text become a language model? Follow the process from choosing training data to evaluating the model’s answers through research papers and small experiments.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#schedule">View schedule</a>
+          <a class="button button-secondary" href="#readings">Browse readings</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/token-stacks.webp" width="1440" height="1080" alt="Translucent green tiles arranged from scattered pieces into layered stacks." fetchpriority="high">
+      </figure>
+    </section>
+
+    <div class="container">
+      <ul class="seminar-facts" role="list" aria-label="Seminar at a glance">
+        <li><span>Format</span><strong>Five-day intensive</strong></li>
+        <li><span>Cohort</span><strong>12 students, 6 pairs</strong></li>
+        <li><span>Prerequisite</span><a href="#b5">Transformer fundamentals</a></li>
+      </ul>
+    </div>
+
+    <section class="section overview" id="overview" aria-labelledby="overview-title">
+      <div class="container split-section">
+        <header class="section-heading">
+          <p class="eyebrow">Overview</p>
+          <h2 id="overview-title">Build one model together</h2>
+        </header>
+        <div class="overview-copy">
+          <p class="lead">Start with a shared repository, an accessible text collection, and a model configuration everyone can run. Follow the build from data selection and pretraining through post-training, serving, and evaluation.</p>
+          <p>Each pair takes a different question along the way. Read one main paper closely and pick a companion. For the discussion, start with the problem, the central mechanism, and one revealing figure or experiment. The playbooks and course materials can help connect the reading to code.</p>
+          <p>Bring a small demonstration or result. Examples include a few training runs, a simulation, a profiler trace, a working implementation, or an investigation of model outputs. Share what you tried, what you observed, and what you would try next.</p>
+          <a class="text-link" href="#participation">What each pair contributes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="container">
+        <header class="section-heading">
+          <p class="eyebrow">Schedule</p>
+          <h2 id="schedule-title">Five days, from data to generation</h2>
+          <p>A typical day combines a 40–50 minute paper discussion, a short shared build session, and project time. On the final day, each pair has 10–15 minutes to demonstrate its work.</p>
+        </header>
+        <ol class="days" role="list">
+          <li>
+            <p class="day-label">Day 1</p>
+            <h3>Data and scaling</h3>
+            <p>Choose a corpus and start the shared model build.</p>
+            <p class="day-pairs"><a href="#pair-a">Pair A</a> and <a href="#pair-b">Pair B</a></p>
+          </li>
+          <li>
+            <p class="day-label">Day 2</p>
+            <h3>Optimizers and sparse models</h3>
+            <p>Compare AdamW and Muon on the shared model. Examine how sparse routing assigns tokens to experts.</p>
+            <p class="day-pairs"><a href="#pair-c">Pair C</a></p>
+          </li>
+          <li>
+            <p class="day-label">Day 3</p>
+            <h3>Instructions and preferences</h3>
+            <p>Compare supervised fine-tuning on demonstrations with preference training on pairs of answers.</p>
+            <p class="day-pairs"><a href="#pair-d">Pair D</a></p>
+          </li>
+          <li>
+            <p class="day-label">Day 4</p>
+            <h3>RL and distillation</h3>
+            <p>Sample solutions and compare a verifier’s outcome reward with a teacher’s token-level feedback.</p>
+            <p class="day-pairs"><a href="#pair-e">Pair E</a></p>
+          </li>
+          <li>
+            <p class="day-label">Day 5</p>
+            <h3>Inference and evaluation</h3>
+            <p>Measure serving latency or reasoning accuracy at a fixed budget, then share project demos.</p>
+            <p class="day-pairs"><a href="#pair-f">Pair F</a></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section pairs" id="pairs" aria-labelledby="pairs-title">
+      <div class="container">
+        <header class="section-heading">
+          <p class="eyebrow">Suggested reading assignments</p>
+          <h2 id="pairs-title">Six pairs, six starting points</h2>
+          <p>Pick one route and start with about two readings. The technical reports point to selected sections.</p>
+        </header>
+        <div class="pair-grid">
+          <article class="pair" id="pair-a">
+            <p class="pair-label">Pair A</p>
+            <h3>Data and mixtures</h3>
+            <p>Pair <a href="#d1">FineWeb</a> with <a href="#d3">DoReMi</a> for learned mixtures or <a href="#d5">RegMix-D</a> for mixtures that change during training.</p>
+          </article>
+          <article class="pair" id="pair-b">
+            <p class="pair-label">Pair B</p>
+            <h3>Scaling and budgets</h3>
+            <p>Pair <a href="#l2">Chinchilla</a> with <a href="#l5">MoE scaling</a>, <a href="#l3">data-constrained scaling</a>, or <a href="#l4">inference-aware scaling</a>.</p>
+          </article>
+          <article class="pair" id="pair-c">
+            <p class="pair-label">Pair C</p>
+            <h3>Muon and mixture of experts</h3>
+            <p>For optimization, read <a href="#o3">Moonlight</a> and the <a href="#o4">Kimi K2 optimizer section</a>. For routing, pair <a href="#a2">Switch Transformers</a> with <a href="#a4">Kimi K3</a>.</p>
+          </article>
+          <article class="pair" id="pair-d">
+            <p class="pair-label">Pair D</p>
+            <h3>Instructions and preferences</h3>
+            <p>Start with <a href="#s1">LIMA</a> and <a href="#p1">DPO</a>. Use the <a href="#olmo-post-training">Olmo 3 post-training recipe</a> to see how the two stages fit together.</p>
+          </article>
+          <article class="pair" id="pair-e">
+            <p class="pair-label">Pair E</p>
+            <h3>Reinforcement learning and distillation</h3>
+            <p>Pair <a href="#r2">DeepSeek-R1</a> with the <a href="#t2">on-policy distillation walkthrough</a>. Use <a href="#r4">DAPO</a> or the <a href="#t1">GKD paper</a> for a deeper look at the chosen experiment.</p>
+          </article>
+          <article class="pair" id="pair-f">
+            <p class="pair-label">Pair F</p>
+            <h3>Inference and evaluation</h3>
+            <p>Pair <a href="#i1">PagedAttention</a> with <a href="#i4">DeepSeek-V4.1-Flash</a> for long-context serving or <a href="#e3">LiveCodeBench Pro</a> for evaluation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section readings" id="readings" aria-labelledby="readings-title">
+      <div class="container">
+        <header class="section-heading">
+          <h2 id="readings-title">Reading library</h2>
+          <p>Read one main paper closely and choose a companion that extends or challenges it. For each topic, start with the guided reading, a discussion question, and a small experiment.</p>
+        </header>
+        <div class="reading-layout">
+          <nav class="reading-nav" aria-label="Reading topics">
+            <ul role="list">
+              <li><a href="#data">Data</a></li>
+              <li><a href="#scaling">Scaling</a></li>
+              <li><a href="#optimization">Optimization</a></li>
+              <li><a href="#training-systems">Training systems</a></li>
+              <li><a href="#architecture">Architecture and MoE</a></li>
+              <li><a href="#instruction-tuning">Instruction tuning</a></li>
+              <li><a href="#preferences">Preferences</a></li>
+              <li><a href="#reasoning">Reinforcement learning</a></li>
+              <li><a href="#distillation">On-policy distillation</a></li>
+              <li><a href="#inference">Inference</a></li>
+              <li><a href="#evaluation">Evaluation</a></li>
+            </ul>
+          </nav>
+          <div class="reading-topics">
+            <section class="reading-topic" id="data" aria-labelledby="data-title">
+              <h3 id="data-title">Data curation and mixtures</h3>
+              <article class="paper" id="d1">
+                <h4><a href="https://arxiv.org/html/2406.17557v1">The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale</a></h4>
+                <p class="paper-meta">Penedo and colleagues · 2024 · Main reading</p>
+                <p>Its ablations turn extraction, filtering, deduplication, and educational-text selection into research questions. It is the technical-paper counterpart to the practical data-building narrative.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 3.2 to 3.6 and Section 4. Pick one processing decision and follow the evidence for it. The <a href="#tutorial-data">data tutorials</a> cover tokenization and streaming.</p>
+              </article>
+              <article class="paper" id="d2">
+                <h4><a href="https://aclanthology.org/2022.acl-long.577/">Deduplicating Training Data Makes Language Models Better</a></h4>
+                <p class="paper-meta">Lee and colleagues · ACL 2022 · Focused companion</p>
+                <p>An apparently routine preprocessing operation becomes a study of memorization, efficiency, and generalization. Read it alongside <a href="#l3">data-constrained scaling</a> to discuss the difference between accidental duplication and intentional repeated training.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 4 and the experiments in Sections 6.1 and 6.2. Look at examples of repeated text as well as aggregate results.</p>
+              </article>
+              <article class="paper" id="d3">
+                <h4><a href="https://arxiv.org/html/2305.10429v4">DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining</a></h4>
+                <p class="paper-meta">Xie and colleagues · NeurIPS 2023 · Mixture reading</p>
+                <p>Learns domain weights using a small reference and proxy model, then uses those weights to train a larger model. It makes mixture selection an algorithmic problem and raises interesting questions about transfer across scales.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 2, Section 3.2, and one ablation in Section 4.</p>
+              </article>
+              <article class="paper" id="d4">
+                <h4><a href="https://arxiv.org/html/2407.01492v2">RegMix: Data Mixture as Regression for Language Model Pre-training</a></h4>
+                <p class="paper-meta">Liu and colleagues · 2024 preprint and ICLR 2025 · Alternative to DoReMi</p>
+                <p>RegMix trains small models on different mixtures, uses regression to predict promising proportions, and transfers that choice to a larger model.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 3 and 4, then Section 5.4. Compare the role of small models with <a href="#d3">DoReMi</a>.</p>
+              </article>
+              <article class="paper" id="d5">
+                <h4><a href="https://arxiv.org/html/2606.18663v1">RegMix-D: Dynamic Data Mixing via Proxy Training Trajectories</a></h4>
+                <p class="paper-meta">Zhao and colleagues · 2026 preprint · Dynamic mixtures</p>
+                <p>Uses loss curves from small proxy runs to predict which mixture may help at different points in training. The offline variant chooses a schedule in advance. The online variant adapts the mixture as the target model trains.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 3.2 and 3.3 and the static-mixture comparison in Section 4.2.</p>
+              </article>
+              <div class="topic-practice">
+                <div>
+                  <h4>Discuss</h4>
+                  <p>When should a training mixture change? Would you choose the same data for general pretraining and the final stretch?</p>
+                </div>
+                <div>
+                  <h4>Try</h4>
+                  <p>Compare a fixed mix with an early broad mix followed by a late domain-focused mix. Match the total tokens from each domain to isolate their order. Plot held-out loss by domain. The <a href="#b2">Olmo 3 report</a> shows how a larger data curriculum is assembled.</p>
+                </div>
+              </div>
+            </section>
+            <section class="reading-topic" id="scaling" aria-labelledby="scaling-title">
+              <h3 id="scaling-title">Scaling laws and training budgets</h3>
+              <article class="paper" id="l1">
+                <h4><a href="https://arxiv.org/html/2001.08361v1">Scaling Laws for Neural Language Models</a></h4>
+                <p class="paper-meta">Kaplan and colleagues · 2020 · Historical foundation</p>
+                <p>Introduces the empirical power-law perspective on loss, model size, data, and compute. Its compute-allocation argument is a useful starting point for asking what a fitted law can and cannot tell a model builder.</p>
+                <p class="paper-route"><strong>Start with</strong> <a href="https://arxiv.org/html/2001.08361v1#S1.F1">Figure 1</a>, Section 1.2, Section 3, and the compute discussion in Section 6.</p>
+              </article>
+              <article class="paper" id="l2">
+                <h4><a href="https://arxiv.org/html/2203.15556v1">Training Compute-Optimal Large Language Models</a></h4>
+                <p class="paper-meta">Hoffmann and colleagues · 2022 · Chinchilla · Main reading</p>
+                <p>Revisits how a fixed training budget should be divided between parameters and tokens. The three estimation approaches make the experimental method as interesting as the resulting recommendation.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 3, especially the IsoFLOP and parametric approaches. Appendix B discusses schedule length. For a guided introduction, see the <a href="#b3">CS336 scaling lectures</a>.</p>
+              </article>
+              <article class="paper" id="l3">
+                <h4><a href="https://arxiv.org/html/2305.16264v5">Scaling Data-Constrained Language Models</a></h4>
+                <p class="paper-meta">Muennighoff and colleagues · 2023, expanded in 2025 · Data constraints</p>
+                <p>Distinguishes unique text from repeated exposure. It asks what to do when additional useful data is scarce even though more training compute is available.</p>
+                <p class="paper-route"><strong>Start with</strong> Figure 1, Section 3, and Sections 5 and 6. Connect the results to the corpus experiments.</p>
+              </article>
+              <article class="paper" id="l4">
+                <h4><a href="https://proceedings.mlr.press/v235/sardana24a.html">Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws</a></h4>
+                <p class="paper-meta">Sardana and colleagues · ICML 2024 · Change the cost objective</p>
+                <p>It includes deployment demand in the model-sizing decision, joining pretraining and inference in one argument.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 2, 5, and 6. Ask how the answer changes as the number of future requests grows.</p>
+              </article>
+              <article class="paper" id="l5">
+                <h4><a href="https://proceedings.mlr.press/v267/abnar25a.html">Parameters vs FLOPs: Scaling Laws for Optimal Sparsity for Mixture-of-Experts Language Models</a></h4>
+                <p class="paper-meta">Abnar and colleagues · ICML 2025 · Sparse scaling</p>
+                <p>Sparse expert routing separates the number of parameters stored from the work done per token. The paper asks how the preferred sparsity changes when you constrain model size or training compute.</p>
+                <p class="paper-route"><strong>Start with</strong> the introduction and the plots comparing parameter and FLOP budgets. For an extension, look at Sections 2 and 6 of the <a href="https://arxiv.org/html/2608.10605v1">2026 systems-aware MoE scaling study</a> and ask how adding communication and throughput changes the decision.</p>
+              </article>
+              <div class="topic-practice">
+                <div>
+                  <h4>Discuss</h4>
+                  <p>Why do these papers recommend different ways to spend a budget? Which question is each one answering?</p>
+                </div>
+                <div>
+                  <h4>Try</h4>
+                  <p>Build a small budget notebook using published curves or local runs. Vary available data or expected inference demand. For an MoE comparison, report total and active parameters separately and see whether the ranking changes when you constrain memory as well as FLOPs.</p>
+                </div>
+              </div>
+            </section>
+            <section class="reading-topic" id="optimization" aria-labelledby="optimization-title">
+              <h3 id="optimization-title">Pretraining optimization</h3>
+              <article class="paper" id="o3">
+                <h4><a href="https://arxiv.org/html/2502.16982v1">Muon is Scalable for LLM Training</a></h4>
+                <p class="paper-meta">Liu and colleagues · 2025 · Main reading</p>
+                <p>The Moonlight paper uses approximate orthogonalization of momentum updates for hidden weight matrices. It studies how decoupled weight decay and the root-mean-square (RMS) scale of matrix updates affect the comparison with AdamW.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 2.2, Figure 2, and Sections 3.1–3.2. Ask what is held fixed in each comparison. The <a href="#tutorial-muon">Muon walkthrough</a> explains the original update rule.</p>
+              </article>
+              <article class="paper" id="o4">
+                <h4><a href="https://arxiv.org/html/2507.20534v2">Kimi K2: Open Agentic Intelligence</a></h4>
+                <p class="paper-meta">Moonshot AI · 2025 report, revised 2026 · Training stability</p>
+                <p>MuonClip combines Muon with QK-Clip. When an attention head’s pre-softmax scores exceed a threshold, QK-Clip rescales query and key projection weights. Read the report’s large-scale stability observations alongside its small-scale ablations.</p>
+                <p class="paper-route"><strong>Start with</strong> <a href="https://arxiv.org/html/2507.20534v2#S2.SS1">Section 2.1</a>, Figure 2, and Appendix D. <a href="https://arxiv.org/html/2607.24653v2#S2.SS5">Kimi K3 Section 2.5</a> gives a follow-up that orthogonalizes attention update blocks per head.</p>
+              </article>
+              <article class="paper" id="o1">
+                <h4><a href="https://arxiv.org/html/2410.05192v1">Understanding Warmup-Stable-Decay Learning Rates: A River Valley Loss Landscape Perspective</a></h4>
+                <p class="paper-meta">Wen and colleagues · 2024 · Learning-rate schedules</p>
+                <p>The paper studies the unusual trajectory of warmup-stable-decay training. A stable phase can look unimpressive before a decay phase reveals progress.</p>
+                <p class="paper-route"><strong>Start with</strong> the introduction, Figures 1 to 3, the visualization in Section 3.6, and the experiments in Section 5. The theoretical development is optional.</p>
+                <figure class="paper-figure loss-figure">
+                  <img src="assets/wsd-loss.webp" width="1360" height="1020" alt="The warmup–stable–decay curve has higher loss than the cosine curve during the stable phase. It drops sharply after decay starts and finishes below the cosine curve." loading="lazy" decoding="async">
+                  <figcaption>
+                    <strong>Comparing learning-rate schedules.</strong> When would you have chosen the cosine schedule if you had stopped looking early?
+                    <span class="figure-credit">Kaiyue Wen et al., <a href="https://arxiv.org/html/2410.05192v1#S1.F1">Figure 1</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Converted to WebP.</span>
+                  </figcaption>
+                </figure>
+              </article>
+              <article class="paper" id="o2">
+                <h4><a href="https://arxiv.org/html/2203.03466v2">Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer</a></h4>
+                <p class="paper-meta">Yang and colleagues · NeurIPS 2021, arXiv 2022 · Deeper alternative</p>
+                <p>Maximal update parameterization (μP) lets you tune hyperparameters on a smaller model and transfer them as width increases.</p>
+                <p class="paper-route"><strong>Start with</strong> the transfer idea in Sections 2 to 4 and Section 6.1. The GPT experiment in Section 7.4 is a useful extension.</p>
+              </article>
+              <div class="topic-practice" id="muon-lab">
+                <div>
+                  <h4>Discuss</h4>
+                  <p>If an optimizer reaches the same loss with fewer tokens, does it also get there faster? Which stability problems can a small run reveal?</p>
+                </div>
+                <div>
+                  <h4>Try AdamW versus Muon</h4>
+                  <p>Train the same small decoder with AdamW on all parameters, then with <a href="https://docs.pytorch.org/docs/stable/generated/torch.optim.Muon.html">Muon</a> on hidden weight matrices and AdamW on embeddings, the output head, and other parameters. Match initialization, data order, batch size, context length, schedule shape, and training tokens. Give each recipe the same small learning-rate tuning budget. On the same hardware and precision, plot held-out loss against tokens and elapsed training time.</p>
+                </div>
+              </div>
+              <details class="topic-notes">
+                <summary>Follow-up ablations for the shared run</summary>
+                <p>Pick one or two of these changes. Compare each against the same baseline so you can explain what moved the curves.</p>
+                <ul>
+                  <li><strong>Update scale or weight decay.</strong> Vary RMS matching or decoupled weight decay in <a href="#o3">Moonlight’s recipe</a>. Log update and weight RMS by parameter group.</li>
+                  <li><strong>QK-Clip.</strong> Add the <a href="#o4">Kimi K2 weight rescaling</a> to the Muon run. Log the largest unmasked attention score per head and count clipping events. If clipping never triggers, report the range you observed.</li>
+                  <li><strong>Per-head Muon.</strong> Compare full-matrix and per-head updates for the query, key, and value projections using <a href="https://arxiv.org/html/2607.24653v2#S2.SS5">Kimi K3 Section 2.5</a>. Record how you scale each update and compare both loss and step time.</li>
+                  <li><strong>Learning-rate cooldown.</strong> Branch from the same stable checkpoint. Give a constant-rate branch and a <a href="#o1">decaying-rate branch</a> the same number of additional tokens.</li>
+                  <li><strong>Query/key normalization.</strong> Use the <a href="https://arxiv.org/html/2512.13961v2#S3.SS2">Olmo 3 architecture</a> as a reference. Run matched experiments with and without normalization of queries and keys in the forward pass. Check attention-score and loss curves.</li>
+                </ul>
+                <p>For a width-transfer project, tune on a narrow model and compare standard parameterization with <a href="#o2">μP</a> on the wider model.</p>
+              </details>
+            </section>
+            <section class="reading-topic" id="training-systems" aria-labelledby="training-systems-title">
+              <h3 id="training-systems-title">Training systems and memory</h3>
+              <article class="paper" id="y1">
+                <h4><a href="https://arxiv.org/html/2205.14135v2">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</a></h4>
+                <p class="paper-meta">Dao and colleagues · NeurIPS 2022 · Main reading</p>
+                <p>The key idea is that moving data between levels of GPU memory can matter as much as counting arithmetic operations. Tiling changes the execution of exact attention.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 2.1, Sections 3.1 and 3.2, and Section 4.3. Follow the memory-access argument. Implementing tiled softmax is optional.</p>
+              </article>
+              <article class="paper" id="y2">
+                <h4><a href="https://arxiv.org/html/1910.02054v3">ZeRO: Memory Optimizations Toward Training Trillion Parameter Models</a></h4>
+                <p class="paper-meta">Rajbhandari and colleagues · SC 2020 · Memory companion</p>
+                <p>Explains where training memory goes and how redundant optimizer state, gradients, and parameters can be partitioned. It is a useful paper to place beside an actual memory trace.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 3 to 5. Section 7 is an extension for students interested in communication cost.</p>
+              </article>
+              <article class="paper" id="y3">
+                <h4><a href="https://arxiv.org/html/2611.18956v1">Supercharging Olmo-core for Efficient and Scalable MoE Training</a></h4>
+                <p class="paper-meta">Tao and colleagues, Ai2 · 2026 · Expert parallelism</p>
+                <p>Tracks costs that remain even when each token uses only a few experts, including weight storage, optimizer state, and moving tokens to the devices that hold their experts.</p>
+                <p class="paper-route"><strong>Start with</strong> the Speed-Read, Section 1.2, and Sections 5.1–5.2. Compare the runtime discussion with the <a href="#l5">MoE scaling readings</a>. <a href="#book-scaling">How to Scale Your Model</a> gives worked examples of memory and communication estimates.</p>
+              </article>
+              <div class="topic-practice">
+                <div>
+                  <h4>Discuss</h4>
+                  <p>Why can a model fit comfortably for inference but fail when we try to train it? How much does computation order matter?</p>
+                </div>
+                <div>
+                  <h4>Try</h4>
+                  <p>Profile a run and change one setting, such as context length, microbatch size, activation checkpointing, or the attention implementation. Make a small time or memory plot and explain the result. Understanding an unexpected bottleneck is a worthwhile outcome.</p>
+                </div>
+              </div>
+              <details class="topic-notes">
+                <summary>Implementation scope</summary>
+                <p>Students can use existing kernels and frameworks while reading how they work. A custom GPU kernel, a distributed cluster, or a complete reimplementation of ZeRO is an optional interest-driven extension. The common experience is to connect an idea in the paper to something visible in a running model.</p>
+              </details>
+              <details class="topic-notes">
+                <summary>Connection to inference</summary>
+                <p><a href="#y1">FlashAttention</a> addresses how attention is computed efficiently. <a href="#i1">PagedAttention</a> addresses how the serving system organizes KV memory. How can the two approaches work together?</p>
+              </details>
+            </section>
+            <section class="reading-topic" id="architecture" aria-labelledby="architecture-title">
+              <h3 id="architecture-title">Architecture and mixture of experts</h3>
+              <p class="topic-intro">In a mixture-of-experts (MoE) feed-forward block, a router selects a small subset of expert networks for each token. Only the selected experts compute an output for that token, while the model still stores the full set of weights. The <a href="#tutorial-moe">MoE walkthrough</a> shows how token dispatch works.</p>
+              <article class="paper" id="a1">
+                <h4><a href="https://aclanthology.org/2023.emnlp-main.298/">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints</a></h4>
+                <p class="paper-meta">Ainslie and colleagues · EMNLP 2023 · Compact starting point</p>
+                <p>Sharing key-value heads connects an architectural choice to adaptation and inference cost. The paper also explores converting existing checkpoints.</p>
+                <p class="paper-route"><strong>Start with</strong> Figures 1 and 2, Section 2, and Section 3.3. Ask what is shared and what is preserved.</p>
+              </article>
+              <article class="paper" id="a2">
+                <h4><a href="https://www.jmlr.org/papers/v23/21-0998.html">Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity</a></h4>
+                <p class="paper-meta">Fedus, Zoph, and Shazeer · JMLR 2022 · Sparse computation route</p>
+                <p>A relatively accessible routing design introduces conditional computation, expert specialization, and the practical difficulties of using many parameters sparsely.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 2.1 to 2.4 and 3.1 to 3.3. Compare progress per training step with progress per elapsed time.</p>
+              </article>
+              <article class="paper" id="a3">
+                <h4><a href="https://proceedings.mlr.press/v235/dao24a.html">Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality</a></h4>
+                <p class="paper-meta">Dao and Gu · ICML 2024 · Mamba 2 · Recurrence and hybrid route</p>
+                <p>It connects structured state-space models with attention variants and uses those connections to develop Mamba 2.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 2.4 for the overview, Section 7 for architecture, and Section 9.2.3 for hybrid models. The complete mathematical development is optional.</p>
+              </article>
+              <article class="paper" id="a4">
+                <h4><a href="https://arxiv.org/html/2607.24653v2">Kimi K3: Open Frontier Intelligence</a></h4>
+                <p class="paper-meta">Moonshot AI · 2026 · Modern MoE case study</p>
+                <p>Kimi K3 uses a lower-dimensional space for expert computation and score quantiles to balance expert load. Its report also covers hybrid attention, per-head Muon, and the post-training pipeline.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 2.3.1 and 2.3.3. Relate the router to <a href="#a2">Switch Transformers</a> and ask how balancing changes when a model activates only a small fraction of its experts.</p>
+              </article>
+              <div class="topic-practice" id="moe-lab">
+                <div>
+                  <h4>Discuss</h4>
+                  <p>What do you gain by adding experts while keeping the number selected per token fixed? What would convince you that the experts have specialized?</p>
+                </div>
+                <div>
+                  <h4>Try a small MoE</h4>
+                  <p>Replace one dense feed-forward block with a top-1 router and a few same-width experts. Keep the token budget and active feed-forward width fixed. Report total and active parameters, held-out loss, tokens per second, and how many tokens each expert receives. As a follow-up, toggle the load-balancing loss at fixed routing sparsity.</p>
+                </div>
+              </div>
+              <details class="topic-notes">
+                <summary>Alternative architecture experiments</summary>
+                <p>Compare a change in key-value head sharing, shared depth, or a recurrent block paired with attention. Use a short language-modeling or retrieval task to show what the change affects. A familiar baseline helps everyone see what changed.</p>
+              </details>
+            </section>
+            <section class="reading-topic" id="instruction-tuning" aria-labelledby="instruction-tuning-title">
+              <h3 id="instruction-tuning-title">Supervised instruction tuning</h3>
+              <article class="paper" id="s1">
+                <h4><a href="https://arxiv.org/html/2305.11206v1">LIMA: Less Is More for Alignment</a></h4>
+                <p class="paper-meta">Zhou and colleagues · 2023 · Main reading</p>
+                <p>A strong pretrained model is adapted using a small curated instruction collection. The paper’s interpretation of what post-training contributes is provocative, and its data-quality and diversity experiments invite discussion. Treat that interpretation as a hypothesis to examine in its particular setting.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 2 and 3, Section 5, and a few data or output examples.</p>
+              </article>
+              <article class="paper" id="s2">
+                <h4><a href="https://arxiv.org/html/2109.01652v5">Finetuned Language Models Are Zero-Shot Learners</a></h4>
+                <p class="paper-meta">Wei and colleagues · 2021 preprint and ICLR 2022 · FLAN · Complementary perspective</p>
+                <p>Studies instruction tuning across multiple tasks and transfer to unseen task types. It provides a useful perspective on task diversity, model scale, and instruction wording alongside LIMA’s curated conversational examples.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 2 and Sections 4.1 to 4.3. The two papers study different regimes, so explore their relationship without forcing a simple contradiction.</p>
+              </article>
+              <article class="paper" id="olmo-post-training">
+                <h4><a href="https://arxiv.org/html/2512.13961v2#S4.SS2">Olmo 3 post-training</a></h4>
+                <p class="paper-meta">Team Olmo · 2026 revision · Data and training recipe</p>
+                <p>Follow how Olmo 3 Think turns prompts and reasoning traces into a filtered, decontaminated instruction dataset. Then see how the team builds a separate preference dataset for the next stage.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 4.2 and <a href="https://arxiv.org/html/2512.13961v2#S4.SS3">Section 4.3</a>. Trace one example through prompt sourcing, response selection, and the loss that trains the model.</p>
+              </article>
+              <div class="topic-practice">
+                <div>
+                  <h4>Discuss</h4>
+                  <p>If you could collect only 200 excellent examples for your model, what would you spend them on? What could those examples plausibly teach?</p>
+                </div>
+                <div>
+                  <h4>Try</h4>
+                  <p>Create a small instruction collection around an interest, such as explaining code, rewriting technical prose, answering questions about a topic, or tutoring. Try two data choices, such as variety versus repetition, and compare the resulting behavior.</p>
+                </div>
+              </div>
+              <details class="topic-notes">
+                <summary>Look closely at examples</summary>
+                <p>A handful of before-and-after outputs can reveal more than a single score. Include a few prompts beyond the training examples and discuss where the model generalizes, follows a superficial pattern, or surprises you. Connect that observation back to the paper’s account of what SFT does.</p>
+              </details>
+              <details class="topic-notes">
+                <summary>Practical companion</summary>
+                <p>Use the <a href="#b1">Smol Training Playbook</a> for implementation details such as chat formats and the <a href="#tutorial-smol">Smol Course</a> for hands-on fine-tuning and preference training. Check which tokens receive the supervised loss before comparing runs.</p>
+              </details>
+            </section>
+            <section class="reading-topic" id="preferences" aria-labelledby="preferences-title">
+              <h3 id="preferences-title">Preferences and human feedback</h3>
+              <article class="paper" id="p1">
+                <h4><a href="https://arxiv.org/html/2305.18290v2">Direct Preference Optimization: Your Language Model Is Secretly a Reward Model</a></h4>
+                <p class="paper-meta">Rafailov and colleagues · 2023 · Main reading</p>
+                <p>DPO fits chosen and rejected answers from a preference dataset using a fixed reference policy. Compare its offline data with the samples scored during <a href="#reasoning">reinforcement learning</a>.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 3 and 4 and Appendix B. Follow the derivation in Appendix A.1 and A.2 if it helps answer the pair’s question.</p>
+              </article>
+              <article class="paper" id="p2">
+                <h4><a href="https://arxiv.org/html/2203.02155v1">Training Language Models to Follow Instructions with Human Feedback</a></h4>
+                <p class="paper-meta">Ouyang and colleagues · 2022 · InstructGPT · Pipeline and human-data companion</p>
+                <p>Connects demonstrations, a learned reward model, and policy optimization. Its discussion of whose preferences are represented makes human data collection part of the scientific and educational story.</p>
+                <p class="paper-route"><strong>Start with</strong> the pipeline diagram, Sections 3.1, 3.4, and 3.5, and the discussion in Section 5.2.</p>
+              </article>
+              <div class="topic-practice">
+                <div>
+                  <h4>Discuss</h4>
+                  <p>What is lost when a person’s reaction to an answer becomes a chosen and rejected pair? Where do members of this cohort disagree?</p>
+                </div>
+                <div>
+                  <h4>Try</h4>
+                  <p>Build a small preference collection around two editorial tastes, such as concise versus expansive explanations. Try a preference-tuning experiment and inspect where behavior improves, where only style changes, and where the group disagrees.</p>
+                </div>
+              </div>
+              <details class="topic-notes">
+                <summary>Extensions</summary>
+                <p>Compare preference tuning with additional supervised fine-tuning (SFT) on the preferred answers from the same starting checkpoint. <a href="#olmo-post-training">Olmo 3</a> reports a related comparison. You can also investigate preference disagreement or rewrite the rubric.</p>
+              </details>
+              <details class="topic-notes">
+                <summary>A worked example</summary>
+                <p>Take one chosen/rejected pair, inspect its response probabilities, and explain how the update favors one answer. A short notebook can make this mechanism visible. The presentation can then ask what the objective cannot know about the reasons behind the preference.</p>
+              </details>
+            </section>
+            <section class="reading-topic" id="reasoning" aria-labelledby="reasoning-title">
+              <h3 id="reasoning-title">Reinforcement learning for reasoning</h3>
+              <p class="topic-intro">In reinforcement learning with verifiable rewards (RLVR), the model generates attempts and a checker grades an outcome, such as a final answer. Group Relative Policy Optimization (GRPO) compares the rewards of several completions for the same prompt and uses those relative scores to update the policy.</p>
+              <article class="paper" id="r1">
+                <h4><a href="https://arxiv.org/html/2402.03300v3">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a></h4>
+                <p class="paper-meta">Shao and colleagues · 2024 · Method background</p>
+                <p>The paper connects mathematical data selection, continued pretraining, SFT, and reinforcement learning, and introduces GRPO.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 4.1 for GRPO and selected discussion from Section 5.2. Sections 2 and 3 connect the method to data and training.</p>
+              </article>
+              <article class="paper" id="r2">
+                <h4><a href="https://arxiv.org/html/2501.12948v2">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a></h4>
+                <p class="paper-meta">DeepSeek AI · 2025, v2 expanded in January 2026 · Main case</p>
+                <p>R1-Zero starts reinforcement learning from a base model. R1 uses supervised cold-start data and a multistage recipe. Compare what each starting checkpoint can already do and how the outcome reward changes its sampled solutions.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 2.1 to 2.3, selected Section 3.2 material, and Appendix B.5 on reward hacking.</p>
+              </article>
+              <article class="paper" id="r3">
+                <h4><a href="https://arxiv.org/html/2503.20783v1">Understanding R1-Zero-Like Training: A Critical Perspective</a></h4>
+                <p class="paper-meta">Liu and colleagues · 2025 · Critical companion</p>
+                <p>Examines starting-model competence, prompt templates, and GRPO normalization. It encourages students to ask which parts of an impressive behavior were already available and how optimization changes their frequency.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 2.1 to 2.3 and Sections 3.1 and 3.2. Connect the equations to response length and sampled solutions.</p>
+              </article>
+              <article class="paper" id="r4">
+                <h4><a href="https://arxiv.org/html/2503.14476v2">DAPO: An Open-Source LLM Reinforcement Learning System at Scale</a></h4>
+                <p class="paper-meta">Yu and colleagues · 2025 · Recipe and ablations</p>
+                <p>Examines how prompt selection and response length affect training. Its dynamic sampling drops groups whose outcomes are all correct or all incorrect, since equal outcome rewards give no relative signal within a group.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 2.2, 2.4, and 3.2. Compare the sampling strategy with <a href="https://arxiv.org/html/2512.13961v2#S4.SS4">Olmo 3’s verifiers and difficulty filtering</a> in Sections 4.4.1–4.4.2.</p>
+              </article>
+              <div class="topic-practice" id="rl-lab">
+                <div>
+                  <h4>Discuss</h4>
+                  <p>Is the model learning a new solution strategy, choosing a familiar strategy more often, or simply spending more tokens?</p>
+                </div>
+                <div>
+                  <h4>Try a short GRPO run</h4>
+                  <p>Start from a small checkpoint that sometimes solves a task such as integer arithmetic. Sample several solutions per prompt and score the parsed answer with a deterministic checker. After a short update run, compare the starting and trained models on held-out prompts with the same decoding settings and token limit. Report single-sample accuracy (pass@1), output length, and examples where the checker misjudges the answer.</p>
+                </div>
+              </div>
+              <details class="topic-notes">
+                <summary>Start with rollouts and a reward trace</summary>
+                <p>Count how often all attempts on a prompt receive the same reward. With limited compute, a small batch of rollouts and a worked GRPO advantage calculation are enough for the demo. For an extension, use the same verified successes as a rejection-sampling fine-tuning baseline. See <a href="#book-reasoning">Raschka’s GRPO chapter</a> or the <a href="#b6">trainer examples</a> for an implementation.</p>
+              </details>
+            </section>
+            <section class="reading-topic" id="distillation" aria-labelledby="distillation-title">
+              <h3 id="distillation-title">On-policy distillation</h3>
+              <p class="topic-intro">In on-policy distillation, the student generates completions and a frozen teacher supplies next-token probabilities along those completions. That gives the student token-level feedback on prefixes it actually encounters. In a fixed offline setup, the training sequences can come from the teacher. In the RLVR experiment, a verifier scores the final outcome.</p>
+              <article class="paper" id="t1">
+                <h4><a href="https://arxiv.org/html/2306.13649v3">On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes</a></h4>
+                <p class="paper-meta">Agarwal and colleagues · ICLR 2024 · Generalized Knowledge Distillation</p>
+                <p>Generalized Knowledge Distillation (GKD) lets you choose where sequences come from and how to measure the difference between teacher and student at each prefix.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 3.1 and the arithmetic experiment in Section 4.3. Identify which model generates the prefixes and which supplies the target distribution.</p>
+              </article>
+              <article class="paper" id="t2">
+                <h4><a href="https://thinkingmachines.ai/blog/on-policy-distillation/">On-Policy Distillation</a></h4>
+                <p class="paper-meta">Kevin Lu and Thinking Machines Lab · 2025 · Practical walkthrough</p>
+                <p>Works through a reverse-KL objective using teacher and student log probabilities on sampled tokens. Read <a href="https://arxiv.org/html/2607.24653v2#S4.SS1.SSS3">Kimi K3 Section 4.1.3</a> for a 2026 example that consolidates reinforcement-learned specialist policies into one student.</p>
+                <p class="paper-route"><strong>Start with</strong> “Loss function: reverse KL” and “Distillation for reasoning.” The <a href="https://tinker-docs.thinkingmachines.ai/cookbook/recipes/distillation/">companion cookbook</a> shows the implementation.</p>
+              </article>
+              <div class="topic-practice" id="opd-lab">
+                <div>
+                  <h4>Discuss</h4>
+                  <p>What can the teacher tell the student at the point where it goes wrong? When might the teacher’s probabilities favor style over correctness?</p>
+                </div>
+                <div>
+                  <h4>Try distilling from student rollouts</h4>
+                  <p>Use a small teacher and student with a shared tokenizer. Compare training on fixed teacher-generated completions with training on fresh student completions. Keep the teacher, prompts, token-level objective, and number of training tokens fixed. Compare pass@1 and response length on held-out prompts. Report rollout generation and teacher scoring time separately.</p>
+                </div>
+              </div>
+              <details class="topic-notes">
+                <summary>A version that only scores examples</summary>
+                <p>Generate a few student answers and score their tokens with the teacher. Examine the probabilities around an early mistake and compare with the verifier that sees only the final answer. Bring two annotated examples and a hypothesis for where online training might help.</p>
+              </details>
+              <details class="topic-notes">
+                <summary>Two distillation recipes in model reports</summary>
+                <p><a href="#r2">DeepSeek-R1</a> Appendix B.3.3 describes collecting teacher responses for a fixed dataset and then fine-tuning smaller models on it. In <a href="https://arxiv.org/html/2607.24653v2#S4.SS1.SSS3">Kimi K3 Section 4.1.3</a>, the student generates the rollouts and a teacher is chosen for the prompt’s domain and reasoning budget. For another example, see <a href="#b7">Nemotron 3 Ultra</a>.</p>
+              </details>
+            </section>
+            <section class="reading-topic" id="inference" aria-labelledby="inference-title">
+              <h3 id="inference-title">Inference and serving</h3>
+              <p class="topic-intro">Start with <a href="#tutorial-smola">Alex Smola’s inference tutorial</a> for prefill, decode, and the role of memory bandwidth. The serving section of his slides connects directly to the prefix-caching experiment.</p>
+              <article class="paper" id="i1">
+                <h4><a href="https://arxiv.org/html/2309.06180v1">Efficient Memory Management for Large Language Model Serving with PagedAttention</a></h4>
+                <p class="paper-meta">Kwon and colleagues · SOSP 2023 · Main reading</p>
+                <p>Makes KV-cache allocation and sharing central to serving. It links memory organization to the opportunity to batch more work, and complements <a href="#y1">FlashAttention</a>’s focus on attention computation.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 3, Sections 4.1 to 4.3, and one workload experiment from Section 6. Skip the transformer-background section.</p>
+                <figure class="paper-figure">
+                  <img src="assets/paged-attention.webp" width="1360" height="636" alt="A query for the token ‘forth’ attends to key and value vectors stored in three noncontiguous memory blocks." loading="lazy" decoding="async">
+                  <figcaption>
+                    <strong>Paging the KV cache.</strong> The logical token order is preserved even when the blocks sit apart in physical memory.
+                    <span class="figure-credit">Woosuk Kwon et al., <a href="https://arxiv.org/html/2309.06180v1#S4.F5">Figure 5</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Converted to WebP.</span>
+                  </figcaption>
+                </figure>
+              </article>
+              <article class="paper" id="i2">
+                <h4><a href="https://arxiv.org/html/2306.00978v5">AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration</a></h4>
+                <p class="paper-meta">Lin and colleagues · 2023 preprint and MLSys 2024 · Quantization route</p>
+                <p>It uses activation information to choose channel scaling for low-bit weight quantization, linking numerical representation to practical execution.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 3, Section 4.1, and Sections 5.3 and 5.4. Ask how calibration data affects what is preserved.</p>
+              </article>
+              <article class="paper" id="i3">
+                <h4><a href="https://proceedings.mlr.press/v202/leviathan23a.html">Fast Inference from Transformers via Speculative Decoding</a></h4>
+                <p class="paper-meta">Leviathan, Kalman, and Matias · ICML 2023 · Algorithmic route</p>
+                <p>A cheaper model proposes tokens that a larger model checks. The exact sampling algorithm preserves the target distribution, while the speed benefit depends on draft cost and acceptance behavior.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 2 and Algorithm 1. Read Sections 3.1, 3.3, and 3.5 for the speed argument.</p>
+              </article>
+              <article class="paper" id="i4">
+                <h4><a href="https://arxiv.org/html/2609.19969v1">DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression</a></h4>
+                <p class="paper-meta">DeepSeek-AI · 2026 · Long-context serving</p>
+                <p>Uses cross-layer reuse and low-precision storage to reduce key-value (KV) cache size. The serving system also trades some recomputation for less persistent cache storage.</p>
+                <p class="paper-route"><strong>Start with</strong> Figures 1b and 2, Section 2.3.1, and Section 3.2.1. Identify which savings come from the architecture, and which depend on how the service stores and reuses state.</p>
+              </article>
+              <div class="topic-practice" id="inference-lab">
+                <div>
+                  <h4>Discuss</h4>
+                  <p>What dominates the time to the first token? What dominates the time to generate the rest? How does the answer change when requests share a long prefix?</p>
+                </div>
+                <div>
+                  <h4>Try prefix caching</h4>
+                  <p>Use a small model and compare <a href="https://docs.vllm.ai/en/stable/examples/features/automatic_prefix_caching/">prefix caching</a> on and off for workloads with shared or distinct prefixes. Hold prompt lengths and request concurrency fixed. Measure time to first token and decode throughput, and record whether the cache was warm.</p>
+                </div>
+              </div>
+              <details class="topic-notes">
+                <summary>Serving in practice</summary>
+                <p><a href="#b4">Inside vLLM</a> explains scheduling, chunked prefill, prefix caching, and benchmarking. For a different project, try <a href="#i2">weight quantization</a> or <a href="#i3">speculative decoding</a>. Compare latency, memory, and outputs on the same requests. <a href="#a4">Kimi K3</a> Section 4.1.4 shows how training can prepare a model or its draft model for serving.</p>
+              </details>
+            </section>
+            <section class="reading-topic" id="evaluation" aria-labelledby="evaluation-title">
+              <h3 id="evaluation-title">Evaluation</h3>
+              <article class="paper" id="e1">
+                <h4><a href="https://arxiv.org/html/2406.08446v2">OLMES: A Standard for Language Model Evaluations</a></h4>
+                <p class="paper-meta">Gu and colleagues · 2024 preprint and NAACL Findings 2025 · Main reading</p>
+                <p>Shows how formatting, exemplars, normalization, and task formulation affect what an evaluation reveals. It is useful as an experimental playground for understanding model behavior.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 2.1 and selected comparisons from Section 3. Pick one detail that the pair would not previously have expected to matter.</p>
+              </article>
+              <article class="paper" id="e2">
+                <h4><a href="https://arxiv.org/html/2306.05685v4">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a></h4>
+                <p class="paper-meta">Zheng and colleagues · NeurIPS 2023 · Human and model-judgment companion</p>
+                <p>Investigates model judges, agreement with people, and biases including answer position and verbosity. It opens a useful conversation about the relationship between benchmark scores and preferences for conversational outputs.</p>
+                <p class="paper-route"><strong>Start with</strong> Sections 3.1 to 3.4 and Section 4. Look at concrete examples as well as the agreement results.</p>
+              </article>
+              <article class="paper" id="e3">
+                <h4><a href="https://arxiv.org/html/2506.11928v1">LiveCodeBench Pro: How Do Olympiad Medalists Judge LLMs in Competitive Programming?</a></h4>
+                <p class="paper-meta">Zheng and colleagues · NeurIPS 2025 · Fresh tasks and inference budgets</p>
+                <p>Uses newly sourced contest problems to reduce the chance of training-data overlap. Expert annotations help diagnose why a submission failed, and multiple attempts reveal what changes as you spend more inference compute.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 2 and Sections 3.2–3.3. Check how the authors define success and what extra attempts buy.</p>
+              </article>
+              <div class="topic-practice" id="evaluation-lab">
+                <div>
+                  <h4>Discuss</h4>
+                  <p>How does the ranking change if each model gets one attempt, several attempts, or a fixed total token budget?</p>
+                </div>
+                <div>
+                  <h4>Try a budgeted evaluation</h4>
+                  <p>Use a held-out set of verifiable tasks. Compare two checkpoints at the same prompt format and decoding budget. Report single-sample accuracy and one matched multi-sample result, such as the fraction of tasks solved within a fixed number of attempts. Record the tokens actually generated.</p>
+                </div>
+              </div>
+              <details class="topic-notes">
+                <summary>Comparing fairly</summary>
+                <p>Record the checkpoint revision, prompt template, sampling settings, answer checker, and whether tools were available. Keep evaluation tasks out of the training data. When overlap with a model’s original training set is unknown, describe how you chose the tasks. The <a href="#tutorial-evaluation">evaluation harness walkthrough</a> shows how to record a repeatable task configuration.</p>
+              </details>
+              <details class="topic-notes">
+                <summary>Alternative evaluation experiments</summary>
+                <p>Use <a href="#e1">OLMES</a> to explore a formatting or scoring choice. For a <a href="#e2">model-judge experiment</a>, swap answer order or compare the judge’s rankings with human judgments on the same answers.</p>
+              </details>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-heading">
+          <p class="eyebrow">Projects</p>
+          <h2 id="projects-title">Try a small experiment</h2>
+          <p>Choose one direction and make it your own. Keep the first comparison small enough that you can run it early and follow up on what you find.</p>
+        </header>
+        <div class="project-list">
+          <article>
+            <h3>Make a data recipe</h3>
+            <p>Compare a fixed text mixture with a staged one, or inspect what a filtering or deduplication choice removes. Share held-out loss by domain and a few examples. <a href="#data">Data readings</a></p>
+          </article>
+          <article>
+            <h3>Spend a training budget</h3>
+            <p>Use published curves or small runs to recommend a model size and training duration. See how the choice changes with less unique text, more inference demand, or the memory cost of storing all the experts. <a href="#scaling">Scaling readings</a></p>
+          </article>
+          <article>
+            <h3>Compare AdamW and Muon</h3>
+            <p>Train the shared model with and without Muon. Plot loss against tokens and time. Then isolate a change such as QK-Clip, per-head updates, or a learning-rate cooldown. <a href="#muon-lab">Optimizer experiment and ablations</a></p>
+          </article>
+          <article>
+            <h3>Route tokens through a small MoE</h3>
+            <p>Replace one dense block with a few routed experts. Compare it with the original at matched active width and examine the actual expert loads. <a href="#moe-lab">MoE experiment</a></p>
+          </article>
+          <article>
+            <h3>Teach a behavior</h3>
+            <p>Build a small instruction or preference collection around a topic or style you care about. Compare outputs and look for where the model generalizes. <a href="#instruction-tuning">Instruction tuning readings</a> and <a href="#preferences">preference readings</a></p>
+          </article>
+          <article>
+            <h3>Train with a verifier</h3>
+            <p>Sample arithmetic solutions, grade the answers, and try a short GRPO update run. See whether accuracy changes at the same decoding budget. <a href="#rl-lab">Reinforcement learning experiment</a></p>
+          </article>
+          <article>
+            <h3>Distill on student rollouts</h3>
+            <p>Have a teacher score the student’s own answers. Compare that training route with fixed teacher-generated answers, or bring a token-level analysis of two examples. <a href="#opd-lab">On-policy distillation experiment</a></p>
+          </article>
+          <article>
+            <h3>Measure serving or reasoning</h3>
+            <p>Test how shared prefixes affect latency, or see how inference budgets and evaluation choices affect measured accuracy. <a href="#inference-lab">Serving experiment</a> and <a href="#evaluation-lab">evaluation experiment</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section participation" id="participation" aria-labelledby="participation-title">
+      <div class="container">
+        <header class="section-heading">
+          <p class="eyebrow">Participation</p>
+          <h2 id="participation-title">What each pair contributes</h2>
+        </header>
+        <div class="participation-grid">
+          <article>
+            <h3>Paper discussion</h3>
+            <p>Explain the problem and the central idea through a figure, equation, or example. Say which result you found most revealing, what you tried, and what question you would investigate next.</p>
+            <p>Presenting pairs read deeply. Everyone else can read the abstract, a selected figure or section, and a short introduction from the presenters. Shared notes can capture the central idea, one thing to notice, and one discussion question.</p>
+          </article>
+          <article>
+            <h3>Experiment or implementation</h3>
+            <p>Bring a contribution the cohort can inspect, such as code, a notebook, or an explanation from your project. Pick a model size and run length that suit the available compute. A reference checkpoint can support post-training and reasoning experiments while the shared scratch run develops. Identify which model you used.</p>
+          </article>
+          <article>
+            <h3>Short reflection</h3>
+            <p>Share a reflection with code or a notebook. About two pages or an annotated notebook is usually enough to capture the question, attempt, observation, and next idea. Both partners take part in the presentation and discussion.</p>
+            <p>The emphasis is on understanding and the connection between the paper and the experiment. A clear account of an inconclusive result can demonstrate substantial learning.</p>
+          </article>
+        </div>
+        <details class="topic-notes preparation">
+          <summary>Preparation for teaching staff</summary>
+          <p>Set up an inspectable repository, suitable compute, and a few suggested datasets or checkpoints. Offer help with access and blockers. Students can use existing training and inference tools. A prepared mini-lab is optional.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section resources" id="resources" aria-labelledby="resources-title">
+      <div class="container">
+        <header class="section-heading">
+          <h2 id="resources-title">Practical references</h2>
+          <p>Pick a chapter, lecture, or walkthrough to prepare for a paper discussion or get your experiment running.</p>
+          <nav class="reference-nav" aria-label="Reference sections">
+            <a href="#books">Books</a>
+            <a href="#tutorials">Tutorials and courses</a>
+            <a href="#reference-guides">Reports and guides</a>
+          </nav>
+        </header>
+        <section class="resource-group" id="books" aria-labelledby="books-title">
+          <h3 id="books-title">Books</h3>
+          <div class="resource-list">
+            <article class="resource" id="b5">
+              <h4><a href="https://sebastianraschka.com/llms-from-scratch/">Build a Large Language Model (From Scratch)</a></h4>
+              <p>Sebastian Raschka. Chapters 2–5 build the tokenizer, attention, GPT decoder, and training loop in PyTorch. Chapter 7 covers instruction fine-tuning. The <a href="https://github.com/rasbt/LLMs-from-scratch">companion notebooks</a> are freely available.</p>
+            </article>
+            <article class="resource" id="book-d2l">
+              <h4><a href="https://d2l.ai/">Dive into Deep Learning</a></h4>
+              <p>Open textbook by Zhang, Lipton, Li, and Smola, with an updated online edition by Smola. See the sections on <a href="https://d2l.ai/chapter_optimization/muon.html">Muon</a> and <a href="https://d2l.ai/chapter_transformers/moe.html">mixture of experts</a> for runnable code, and <a href="https://d2l.ai/chapter_lm-pretrained/eval-suites.html">Section 18.5</a> for evaluation suites, judges, and error bars.</p>
+            </article>
+            <article class="resource" id="book-slp">
+              <h4><a href="https://web.stanford.edu/~jurafsky/slp3/">Speech and Language Processing</a></h4>
+              <p>Dan Jurafsky and James H. Martin, third-edition draft. Start with Chapter 2 for words and tokens, <a href="https://web.stanford.edu/~jurafsky/slp3/7.pdf">Chapter 7</a> for Transformers and pretraining, and Chapter 8 for post-training.</p>
+            </article>
+            <article class="resource" id="book-reasoning">
+              <h4><a href="https://sebastianraschka.com/reasoning-from-scratch/">Build a Reasoning Model (From Scratch)</a></h4>
+              <p>Sebastian Raschka. Chapters 3–4 build a verifier and explore test-time scaling. <a href="https://github.com/rasbt/reasoning-from-scratch/tree/main/ch06">Chapter 6’s code</a> implements GRPO with verifiable rewards. Chapter 8 covers distillation from generated reasoning traces.</p>
+            </article>
+            <article class="resource" id="book-rl">
+              <h4><a href="https://mitpress.mit.edu/9780262039246/reinforcement-learning/">Reinforcement Learning: An Introduction</a></h4>
+              <p>Richard S. Sutton and Andrew G. Barto, second edition. Chapter 13 introduces policy gradients, REINFORCE, and baselines. Use it when you want to understand the update behind the reinforcement-learning experiment.</p>
+            </article>
+            <article class="resource" id="book-scaling">
+              <h4><a href="https://jax-ml.github.io/scaling-book/">How to Scale Your Model</a></h4>
+              <p>Jacob Austin and colleagues. The chapters on <a href="https://jax-ml.github.io/scaling-book/training/">training parallelism</a> and <a href="https://jax-ml.github.io/scaling-book/inference/">Transformer inference</a> show how to budget computation, memory traffic, and device communication.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="resource-group" id="tutorials" aria-labelledby="tutorials-title">
+          <h3 id="tutorials-title">Tutorials and courses</h3>
+          <div class="resource-list">
+            <article class="resource" id="tutorial-smola">
+              <h4><a href="https://alex.smola.org/posts/45-mlss-efficiency/">Efficiency in LLMs</a></h4>
+              <p>Alex Smola, Columbia MLSS 2026. Start with prefill, decode, and roofline analysis. The full tutorial also covers batching, prefix caching, quantization, and KV-cache compression. <a href="https://alex.smola.org/posts/45-mlss-efficiency/main.pdf">Full slides (PDF, 47 MB)</a> and <a href="https://www.youtube.com/watch?v=3ggYI8Osgss">overview recording</a>.</p>
+            </article>
+            <article class="resource" id="b3">
+              <h4><a href="https://cs336.stanford.edu/">Stanford CS336: Language Modeling from Scratch</a></h4>
+              <p>Spring 2026 lectures and exercises. See lecture 4 for MoE, 9 and 11 for scaling laws, 10 and 12 for inference and evaluation, 13–14 for data, and 15–16 for post-training.</p>
+            </article>
+            <article class="resource" id="tutorial-data">
+              <h4><a href="https://huggingface.co/learn/llm-course/chapter5/4">Streaming datasets for language models</a></h4>
+              <p>The Hugging Face LLM Course shows how to stream, shuffle, and interleave large datasets. Its <a href="https://huggingface.co/learn/llm-course/chapter6/5">byte-pair encoding lesson</a> walks through vocabulary merges and includes a small implementation.</p>
+            </article>
+            <article class="resource" id="tutorial-muon">
+              <h4><a href="https://kellerjordan.github.io/posts/muon/">Muon: An optimizer for hidden layers</a></h4>
+              <p>Keller Jordan’s walkthrough explains why Muon acts on matrices and how Newton–Schulz iterations approximate orthogonalization. The <a href="https://d2l.ai/chapter_optimization/muon.html">D2L chapter</a> shows how to add weight decay and match update scales.</p>
+            </article>
+            <article class="resource" id="tutorial-moe">
+              <h4><a href="https://huggingface.co/blog/moe-transformers">Mixture of Experts (MoEs) in Transformers</a></h4>
+              <p>Hugging Face’s walkthrough follows routing, token dispatch, and expert parallelism through a library implementation. See the <a href="https://huggingface.co/blog/moe">introductory guide</a> for capacity limits and load balancing before the routing experiment.</p>
+            </article>
+            <article class="resource" id="tutorial-smol">
+              <h4><a href="https://huggingface.co/learn/smol-course/en/unit0/1">Hugging Face Smol Course</a></h4>
+              <p>Use the <a href="https://huggingface.co/learn/smol-course/en/unit1/3">supervised fine-tuning lesson</a> for the demonstration-data experiment and the <a href="https://huggingface.co/learn/smol-course/en/unit2/2">DPO lesson</a> for paired preferences.</p>
+            </article>
+            <article class="resource" id="tutorial-tinker">
+              <h4><a href="https://tinker-docs.thinkingmachines.ai/cookbook/recipes/">Tinker Cookbook</a></h4>
+              <p>The <a href="https://tinker-docs.thinkingmachines.ai/tutorials/basics/first-rl/">verifiable-reward walkthrough</a> implements answer checking and group-relative advantages. The <a href="https://tinker-docs.thinkingmachines.ai/cookbook/recipes/distillation/">distillation recipes</a> show fixed-data and student-rollout training. The examples use the Tinker API.</p>
+            </article>
+            <article class="resource" id="b4">
+              <h4><a href="https://vllm.ai/blog/2025-09-05-anatomy-of-vllm">Inside vLLM</a></h4>
+              <p>Aleksa Gordic, 2025. Traces request scheduling, chunked prefill, and cache behavior through a vLLM code snapshot. Use the installed engine’s documentation for commands.</p>
+            </article>
+            <article class="resource" id="tutorial-evaluation">
+              <h4><a href="https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/new_task_guide.md">LM Evaluation Harness walkthrough</a></h4>
+              <p>EleutherAI’s guide and <a href="https://github.com/EleutherAI/lm-evaluation-harness/blob/main/examples/lm-eval-overview.ipynb">example notebook</a> show how to specify prompts, dataset splits, and scoring for a reproducible task.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="resource-group" id="reference-guides" aria-labelledby="reference-guides-title">
+          <h3 id="reference-guides-title">Reports and implementation guides</h3>
+          <div class="resource-list">
+            <article class="resource" id="b1">
+              <h4><a href="https://huggingfacetb-smol-training-playbook.hf.space/">The Smol Training Playbook</a></h4>
+              <p>Hugging Face, 2025. Keep this as the operational narrative for data mixtures, ablations, pretraining, post-training, and infrastructure. Students consult relevant sections when a paper raises an implementation question.</p>
+            </article>
+            <article class="resource" id="b2">
+              <h4><a href="https://arxiv.org/html/2512.13961v2">Olmo 3</a></h4>
+              <p>Team Olmo, April 2026 revision. Start with Section 2 for the model flow, Section 3.4.4 for mixing over data pools, and Sections 4.2–4.4 for the path from instruction tuning to preference tuning and verifiable rewards.</p>
+            </article>
+            <article class="resource" id="b6">
+              <h4><a href="https://huggingface.co/docs/trl/en/index">TRL trainer examples</a></h4>
+              <p>Hugging Face’s <a href="https://huggingface.co/docs/trl/en/grpo_trainer">GRPO trainer</a> shows how to plug in a reward function. Its <a href="https://huggingface.co/docs/trl/en/distillation_trainer">distillation trainer</a> shows how to train a student on its own generations with feedback from a teacher.</p>
+            </article>
+            <article class="resource" id="b7">
+              <h4><a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf#page=15">Nemotron 3 Ultra</a></h4>
+              <p>NVIDIA, 2026. Figure 9 and Sections 3.1–3.3 follow a hybrid MoE model through supervised fine-tuning, reinforcement learning with verifiable rewards, and multi-teacher on-policy distillation.</p>
+            </article>
+            <article class="resource" id="datacomp-lm">
+              <h4><a href="https://arxiv.org/html/2406.11794v4">DataComp LM</a></h4>
+              <p>A good replacement for FineWeb when the group prefers the controlled data-benchmark perspective. Choose one as the main pipeline paper.</p>
+            </article>
+            <article class="resource" id="fineweb2">
+              <h4><a href="https://arxiv.org/html/2506.20920v1">FineWeb2</a></h4>
+              <p>A good replacement or extension when multilingual curation is central. Focus on the language-adaptive filtering and mixture questions.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Building LLMs</p>
+        <p>Reading guide updated <time datetime="2026-12-01">1 December 2026</time></p>
+      </div>
+      <div class="footer-links">
+        <a href="https://suvrit.github.io/">Suvrit Sra</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
