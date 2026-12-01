@@ -95,8 +95,8 @@
           <li>
             <p class="day-label">Day 4</p>
             <h3>Run a research agent</h3>
-            <p>Connect proposal, evaluation, and memory. Compare two policies under one budget, then examine what a worst-case optimization estimate certifies.</p>
-            <p class="day-pairs"><a href="#harness">Research harnesses</a> · <a href="#optimization">Optimization</a></p>
+            <p>Compare two search policies under one budget. Derive Muon’s matrix update, then examine an AI-assisted lower bound on what an optimizer can learn from function values.</p>
+            <p class="day-pairs"><a href="#harness">Research harnesses</a> · <a href="#optimization">Muon</a> · <a href="#oracle-lower-bounds">Oracle lower bounds</a></p>
           </li>
           <li>
             <p class="day-label">Day 5</p>
@@ -137,8 +137,8 @@
           </article>
           <article class="pair">
             <p class="pair-label">E · Day 4</p>
-            <h3><a href="#optimization">Algorithm design and optimization</a></h3>
-            <p>Derive the one-step gradient bound or a small performance estimation problem. Compare two stepsize schedules and interpret a solver certificate.</p>
+            <h3><a href="#optimization">Muon and the polar factor</a></h3>
+            <p>Derive Muon’s ideal update for a matrix of rank two. Show what five polynomial iterations do to its smaller singular value. Give the class a spectrum on which to test your prediction.</p>
           </article>
           <article class="pair">
             <p class="pair-label">F · Day 5</p>
@@ -167,7 +167,8 @@
               <li><a href="#verification">Proof data and verification</a></li>
               <li><a href="#counterexamples">Counterexample search</a></li>
               <li><a href="#harness">Research harnesses</a></li>
-              <li><a href="#optimization">Optimization</a></li>
+              <li><a href="#optimization">Muon and matrix updates</a></li>
+              <li><a href="#oracle-lower-bounds">Oracle lower bounds</a></li>
               <li><a href="#casebook">Academic discovery cases</a></li>
               <li><a href="#formal-cases">Research-scale Lean</a></li>
               <li><a href="#instructor-talk">Instructor talk</a></li>
@@ -271,16 +272,40 @@ python3 magma_search.py replay run.json</code></pre>
             </section>
 
             <section class="reading-topic" id="optimization" aria-labelledby="optimization-title">
-              <h3 id="optimization-title">Optimizing an optimization algorithm</h3>
+              <h3 id="optimization-title">Why does Muon change the singular values?</h3>
               <p class="topic-intro">Day 4 · Team E</p>
               <article class="paper">
-                <h4><a href="https://arxiv.org/html/2309.16530v1">Silver Stepsize Schedule for Smooth Convex Optimization</a></h4>
-                <p class="paper-meta">Jason Altschuler and Pablo Parrilo · Required theorem and executable example</p>
-                <p>Read Theorem 1.1 and §2. How can occasional long steps accelerate plain gradient descent? Write out the first three stepsizes. In PEPit, identify the gradient updates, the unit bound on initial distance to a minimizer, and the final objective gap. The inner semidefinite program estimates the worst gap over smooth convex functions. Your outer search chooses a schedule to minimize that value. <a href="https://pepit.readthedocs.io/en/latest/_modules/PEPit/examples/unconstrained_convex_minimization/gradient_descent_silver_stepsize_convex.html">PEPit implementation</a> · <a href="https://arxiv.org/abs/2201.04040">PEPit paper</a>.</p>
+                <h4>Derive the update, then read the implementation</h4>
+                <p>Let <var>M</var> be the momentum matrix for a hidden layer. Among directions <var>D</var> of operator norm at most one, which maximizes the inner product ⟨<var>M</var>, <var>D</var>⟩? Use the compact SVD <var>M</var> = <var>UΣV</var><sup>T</sup> to show that <var>UV</var><sup>T</sup> attains the sum of the singular values. The negative of that polar factor gives the ideal descent direction. What freedom remains when <var>M</var> is rank deficient?</p>
+                <p>In Jordan’s implementation, trace the Frobenius normalization and the five Newton–Schulz-style quintic steps. Work out how a single singular value changes in one step. Why might an optimizer designer accept error near one to move very small singular values faster? <a href="https://kellerjordan.github.io/posts/muon/#definition">Jordan’s derivation and code</a></p>
+              </article>
+              <article class="paper">
+                <h4>Polar Express and the cost of a better approximation</h4>
+                <p>Amsel, Persson, Musco, and Gower choose a new odd polynomial at each step. Theorem 3.1 proves a minimax result for their composition on a specified positive interval. Identify the interval, the allowed polynomial degree, and the error being minimized. Predict what happens to a singular value below the interval used to choose the coefficients. <a href="https://arxiv.org/html/2505.16932v5#S3">Polar Express, §3 and Theorem 3.1</a> · <a href="https://github.com/NoahAmsel/PolarExpress/blob/main/polar_express.py">Authors’ coefficient code</a></p>
+              </article>
+              <article class="paper">
+                <h4>Lab · Inspect one Muon update on CPU</h4>
+                <p>Download the <a href="labs/muon_polar.py" download>NumPy starter</a> and run it from its directory with NumPy installed. It constructs a matrix with the requested spectrum and checks the five-step update against the partial polar factor from an SVD.</p>
+                <pre><code>python3 muon_polar.py --shape 8 4 --singular-values 1 0.1 0.01 0 --seed 7</code></pre>
+                <p>This rank-three example uses 15 matrix products and gives an operator-norm error of about 0.3033 in float64. Predict which singular direction accounts for the error before changing 0.01 to 0.001. The <a href="#project-optimization">Muon project</a> takes the same comparison into an optimizer.</p>
+              </article>
+              <details class="topic-notes">
+                <summary>How would an optimizer discovered by program search differ?</summary>
+                <p>Chen and collaborators used evolutionary search over update programs to discover Lion. Compare its entrywise sign update with Muon’s matrix update on a diagonal momentum matrix, then rotate the singular vectors. Which update respects that change of basis? <a href="https://arxiv.org/abs/2302.06675">Symbolic Discovery of Optimization Algorithms</a></p>
+              </details>
+            </section>
+
+            <section class="reading-topic" id="oracle-lower-bounds" aria-labelledby="lower-bounds-title">
+              <h3 id="lower-bounds-title">What can an optimizer learn from its queries?</h3>
+              <p class="topic-intro">Day 4 · Class exercise on AI-assisted discovery</p>
+              <article class="paper">
+                <h4>A near-quadratic lower bound from exact function values</h4>
+                <p>A deterministic optimizer chooses each query using the values it has seen. How many calls does it need to minimize a convex, 1-Lipschitz function on the Euclidean unit ball in dimension <var>d</var>? Kerger’s Theorem 4 gives a worst-case lower bound of Ω(<var>d</var><sup>2</sup>/log(<var>d</var> + 1)) calls at objective accuracy <var>c</var>/√<var>d</var>, for a fixed positive constant <var>c</var> and sufficiently large <var>d</var>.</p>
+                <p>Read the proof overview in §1.3. Kerger credits GPT 5.6 Sol Pro with the lower-bound argument and publishes the prompts that led first to a weaker accuracy and then to the refinement. Inspect the quantifiers in the Lean theorem <code>fixedHorizonSqrtLowerBound_strict</code>. Where does the hard objective get chosen relative to the algorithm? <a href="https://arxiv.org/html/2607.13335v1#S1.SS3">Kerger, §§1.3–1.4 and Theorem 4</a> · <a href="https://arxiv.org/html/2607.13335v1#A1">Discovery prompts, Appendix A</a> · <a href="https://github.com/PhillipKerger/zero-order-bounds-lean-verification/blob/0b878a12346b3086058ee18bd83330e86c11821a/FullDMinusOneHalfAccuracy/Main.lean">Lean theorem</a></p>
               </article>
               <div class="topic-practice">
-                <div><h4>Test</h4><p>Set the smoothness constant to one. At horizons three and seven, compare unit steps, silver steps and eight proposed schedules per horizon. Replace the list <code>h</code> for each schedule. The example’s <code>theoretical_tau</code> formula applies only to the silver schedule. Record the primal example, dual estimate, and solver residuals for the winner. What evidence would justify a bound at the next horizon?</p></div>
-                <div><h4>Optional</h4><p>Read §3 on recursively combining certificates. Identify the joining step and the interpolation inequalities that let two shorter runs certify a longer one. <a href="https://web.mit.edu/parrilo/www/pubs/talkfiles/SilverStepsizes.pdf">Authors’ talk slides</a>.</p></div>
+                <div><h4>Build an indistinguishable pair</h4><p>Answer every value query with zero. After fewer than <var>d</var> queries, choose a unit vector <var>u</var> orthogonal to them all. The linear objectives ⟨<var>u</var>, <var>x</var>⟩ and −⟨<var>u</var>, <var>x</var>⟩ agree on the transcript. Show that any common output has objective gap at least one for one of the two objectives. How does Kerger hide more information using a maximum of linear functions?</p></div>
+                <div><h4>When the oracle gives gradients</h4><p>One gradient query distinguishes that linear pair. For a first-order example, read Zhou’s §4. He credits ChatGPT 5.5 Pro with identifying a chain of blocks that reveals information gradually. Follow the argument to the Ω(ε<sup>−7/4</sup>) deterministic first-order lower bound for finding an ε-stationary point with Lipschitz Hessian and normalized smoothness and initial gap. <a href="https://arxiv.org/html/2606.05438v2#S4">Zhou, §§4–5 and acknowledgments</a></p></div>
               </div>
             </section>
 
@@ -385,10 +410,17 @@ python3 magma_search.py replay run.json</code></pre>
             </div>
           </article>
           <article id="project-optimization">
-            <h3>Search for a gradient stepsize schedule</h3>
+            <h3>Build and stress-test a Muon update</h3>
             <div>
-              <p>At three and seven steps, search a small family of positive stepsizes using the PEPit example. Keep the smoothness constant, distance bound, criterion, and evaluation budget fixed. Compare unit and silver steps.</p>
-              <p><strong>Demo.</strong> Present the worst-case numerical estimates and solver residuals. Use an explicit quadratic to demonstrate a lower bound, then identify the certificate needed for a rigorous upper bound. <a href="#optimization">Optimization experiment</a></p>
+              <p>Extend the NumPy starter with a Polar Express iteration or a quintic proposed by your search program. Keep the matrix-product budget fixed. Choose coefficients on training spectra, then test on held-out square, tall, and rank-deficient examples. Save the spectrum with the largest observed polar error. <a href="#optimization">Muon reading and starter</a></p>
+              <p><strong>Demo.</strong> Use the candidate inside a momentum optimizer for a small matrix least-squares problem. Compare it with the original five-step update and the SVD reference at the same gradient-call budget, with equal learning-rate tuning budgets. Show both polar error and final loss. Did a more accurate direction improve optimization?</p>
+            </div>
+          </article>
+          <article id="project-oracle">
+            <h3>Build a checker for an oracle lower bound</h3>
+            <div>
+              <p>Record the queries of a deterministic value-only strategy on the unit ball. Use exact linear algebra to construct the two linear objectives from class. Build a checker that replays both transcripts and verifies the gap at the strategy’s common output. Test it on an extra query that distinguishes the objectives. <a href="#oracle-lower-bounds">Lower-bound reading and proof</a></p>
+              <p><strong>Demo.</strong> Exchange a transcript with another team. Prove the linear-in-dimension lower bound behind your checker, then trace one step in Kerger’s stronger argument that keeps multiple hard objectives consistent after further queries.</p>
             </div>
           </article>
           <article id="project-graphs">
