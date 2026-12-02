@@ -193,6 +193,28 @@
     "appendix": false
   },
   {
+    "id": "csordas-mellin-nonreal-zeros",
+    "title": "Nonreal zeros of the Mellin transform of the Riemann kernel",
+    "pdf": "csordas-mellin-nonreal-zeros.pdf",
+    "code": "https://github.com/suvrit/count-ex-machina/tree/main/counterexamples/csordas-mellin-nonreal-zeros",
+    "found_by": [
+      {
+        "model": "Astra 6.2",
+        "date": "2026-12"
+      }
+    ],
+    "posed_by": [
+      "George Csordas"
+    ],
+    "certificate_levels": [
+      "computer-assisted"
+    ],
+    "results": [
+      "csordas-mellin-nonreal-zeros"
+    ],
+    "appendix": false
+  },
+  {
     "id": "courtade-volume-conjecture",
     "title": "Courtade's volume conjecture for Minkowski sums is false",
     "pdf": "courtade-volume-conjecture.pdf",
