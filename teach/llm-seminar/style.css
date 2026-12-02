@@ -338,6 +338,16 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
   outline-offset: 4px;
 }
 
+#pocketrl-lab pre {
+  margin-block: 0.8rem;
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  border-left: 3px solid var(--green);
+  background: var(--page);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
 .paper-figure {
   max-width: 41rem;
   margin-top: 1rem;
@@ -465,7 +475,7 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
   .split-section { grid-template-columns: 1fr; gap: 1rem; }
   .split-section h2 { max-width: none; }
   .pair-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reading-layout { grid-template-columns: 1fr; gap: 1.65rem; }
+  .reading-layout { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
   .reading-nav { position: static; max-height: none; overflow: visible; }
   .reading-nav > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .participation-grid, .resource-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }

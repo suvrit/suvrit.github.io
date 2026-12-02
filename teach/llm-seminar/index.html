@@ -100,7 +100,7 @@
             <p class="day-label">Day 4</p>
             <h3>RL and distillation</h3>
             <p>Sample solutions and compare a verifier’s outcome reward with a teacher’s token-level feedback.</p>
-            <p class="day-pairs"><a href="#pair-e">Group E</a></p>
+            <p class="day-pairs"><a href="#pair-e">Group E</a> · <a href="#pocketrl-lab">PocketRL laptop lab</a></p>
           </li>
           <li>
             <p class="day-label">Day 5</p>
@@ -504,6 +504,12 @@
                 <p>Examines how prompt selection and response length affect training. Its dynamic sampling drops groups whose outcomes are all correct or all incorrect, since equal outcome rewards give no relative signal within a group.</p>
                 <p class="paper-route"><strong>Start with</strong> Sections 2.2, 2.4, and 3.2. Compare the sampling strategy with <a href="https://arxiv.org/html/2512.13961v2#S4.SS4">Olmo 3’s verifiers and difficulty filtering</a> in Sections 4.4.1–4.4.2.</p>
               </article>
+              <article class="paper" id="r5">
+                <h4><a href="https://arxiv.org/html/2611.37942v1">PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090</a></h4>
+                <p class="paper-meta">Chung and Du · 2026 · Training memory</p>
+                <p>ActGRA compresses the weight gradients and first-moment buffers of linear layers using bases fitted to input activations. PocketRL also shares low-precision weights between rollout generation and training and stores a rounding remainder to preserve small updates.</p>
+                <p class="paper-route"><strong>Start with</strong> Section 2.1 and Figure 5a. Find the dimension that shrinks, then see how much of a gradient you can retain at the same rank with two different bases. <a href="#pocketrl-lab">Try the laptop lab</a>.</p>
+              </article>
               <div class="topic-practice" id="rl-lab">
                 <div>
                   <h4>Discuss</h4>
@@ -518,6 +524,52 @@
                 <summary>Start with rollouts and a reward trace</summary>
                 <p>Count how often all attempts on a prompt receive the same reward. With limited compute, a small batch of rollouts and a worked GRPO advantage calculation are enough for the demo. For an extension, use the same verified successes as a rejection-sampling fine-tuning baseline. See <a href="#book-reasoning">Raschka’s GRPO chapter</a> or the <a href="#b6">trainer examples</a> for an implementation.</p>
               </details>
+              <article class="paper" id="pocketrl-lab">
+                <h4>PocketRL laptop lab</h4>
+                <p>A linear layer’s weight gradient is a sum of outer products of output gradients and input activations. Fit a rank-<var>r</var> basis <var>Q</var> by applying QR to Gaussian mixtures of the input activations. Compare it with an independent random orthonormal basis of the same rank.</p>
+                <p>For each basis, measure the fraction of squared weight-gradient norm retained, ‖<var>GQ</var>‖<sub>F</sub><sup>2</sup> / ‖<var>G</var>‖<sub>F</sub><sup>2</sup>. For a random basis the expected fraction is <var>r</var>/<var>d</var><sub>in</sub>, where <var>d</var><sub>in</sub> is the input width.</p>
+                <p><a href="labs/pocketrl_rank.py" download>Download the NumPy lab</a> and run both commands from its directory with NumPy installed.</p>
+                <pre tabindex="0"><code>python3 pocketrl_rank.py --csv concentrated.csv
+python3 pocketrl_rank.py --demo isotropic --csv isotropic.csv</code></pre>
+                <p>Plot <code>fitted</code>, <code>random</code>, and <code>random_expected</code> against <code>rank</code> for both batches. Which activation distribution lets you recover more of the gradient at low ranks? Pick a rank and report the FP32 first-moment buffer in bytes, using <code>momentum_bytes_fp32</code> and <code>dense_momentum_bytes_fp32</code>. This estimate covers that buffer alone.</p>
+                <p>The lab forms a dense reference gradient and fits and measures on one batch. The paper’s Figure 5a measures retention on a separate batch. See the <a href="https://dualverse-ai.github.io/pocketrl/">authors’ interactive rank demo</a>.</p>
+                <details class="topic-notes">
+                  <summary>Capture a gradient from your decoder</summary>
+                  <p>Choose an internal <code>torch.nn.Linear</code> layer. In the example, <code>model</code> is your decoder, <code>layer</code> is the chosen layer, and <code>compute_loss()</code> returns the scalar loss from one unpadded batch. Use a single forward and backward pass with activation checkpointing off.</p>
+                  <pre tabindex="0"><code>import numpy as np
+
+activations = []
+
+def capture_inputs(_module, inputs):
+    x = inputs[0].detach()
+    activations.append(x.reshape(-1, x.shape[-1]).float().cpu().numpy().copy())
+
+model.zero_grad(set_to_none=True)
+handle = layer.register_forward_pre_hook(capture_inputs)
+try:
+    compute_loss().backward()
+finally:
+    handle.remove()
+
+np.savez(
+    "layer.npz",
+    activations=np.concatenate(activations),
+    gradient=layer.weight.grad.detach().float().cpu().numpy(),
+)</code></pre>
+                  <pre tabindex="0"><code>python3 pocketrl_rank.py --input layer.npz --ranks 8 16 32 --csv layer.csv</code></pre>
+                  <p>Choose ranks that fit your batch size in tokens and layer input width. Compare the curves across two layers or two batches.</p>
+                </details>
+                <details class="topic-notes">
+                  <summary>Optional CUDA comparison</summary>
+                  <p>On a Linux machine with CUDA, follow the <a href="https://github.com/dualverse-ai/pocketrl#installation">PocketRL setup instructions</a> and run a short comparison from the same 1.5B checkpoint. The <a href="#r5">paper</a> reports a 25.6 GiB peak for its dense 1.5B run at the full rollout budget. Keep the rollout settings fixed and check in a pilot that both runs fit and that some prompts yield mixed rewards.</p>
+                  <pre tabindex="0"><code>for method in actgra dense; do
+  pocketrl train paper-1.5b --gpus 1 --method "$method" --updates 12 \
+    --prompts-per-step 4 --samples 4 --max-new-tokens 1024 --seed 42 \
+    --output "runs/pocketrl-$method"
+done</code></pre>
+                  <p>Report peak GPU memory, seconds per update after warmup, and generated tokens. These methods differ in optimizer state and update path, so interpret the results as a comparison of the two training configurations.</p>
+                </details>
+              </article>
             </section>
             <section class="reading-topic" id="distillation" aria-labelledby="distillation-title">
               <h3 id="distillation-title">On-policy distillation</h3>
@@ -676,7 +728,7 @@
           </article>
           <article>
             <h3>Train with a verifier</h3>
-            <p>Sample arithmetic solutions, grade the answers, and try a short GRPO update run. See whether accuracy changes at the same decoding budget. <a href="#rl-lab">Reinforcement learning experiment</a></p>
+            <p>Sample arithmetic solutions, grade the answers, and try a short GRPO update run. See whether accuracy changes at the same decoding budget. <a href="#rl-lab">Reinforcement learning experiment</a> · <a href="#pocketrl-lab">PocketRL gradient compression lab</a></p>
           </article>
           <article>
             <h3>Distill on student rollouts</h3>
@@ -839,7 +891,7 @@
     <div class="container footer-inner">
       <div>
         <p class="footer-title">Building LLMs</p>
-        <p>Reading guide updated <time datetime="2026-12-01">1 December 2026</time></p>
+        <p>Reading guide updated <time datetime="2026-12-02">2 December 2026</time></p>
       </div>
       <div class="footer-links">
         <a href="https://suvrit.github.io/">Suvrit Sra</a>

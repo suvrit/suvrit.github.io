@@ -289,6 +289,11 @@ python3 magma_search.py replay run.json</code></pre>
                 <pre><code>python3 muon_polar.py --shape 8 4 --singular-values 1 0.1 0.01 0 --seed 7</code></pre>
                 <p>This rank-three example uses 15 matrix products and gives an operator-norm error of about 0.3033 in float64. Predict which singular direction accounts for the error before changing 0.01 to 0.001. The <a href="#project-optimization">Muon project</a> takes the same comparison into an optimizer.</p>
               </article>
+              <article class="paper" id="pocketrl-qr">
+                <h4>Optional lab · QR and gradient compression</h4>
+                <p>Let <var>Q</var> have <var>r</var> orthonormal columns drawn by taking the reduced QR factorization of a <var>d</var> × <var>r</var> Gaussian matrix. Use rotation invariance and the trace to derive E[<var>QQ</var><sup>T</sup>] = (<var>r</var>/<var>d</var>)<var>I</var>. What does this imply for the expected fraction of squared Frobenius norm retained in <var>GQ</var> for a fixed weight gradient <var>G</var>?</p>
+                <p>Then compare your prediction with a fitted basis whose directions come from the layer’s input activations. Which spectrum makes a small rank effective? <a href="../llm-seminar/#pocketrl-lab">PocketRL lab instructions</a> · <a href="../llm-seminar/labs/pocketrl_rank.py" download>NumPy starter</a></p>
+              </article>
               <details class="topic-notes">
                 <summary>How would an optimizer discovered by program search differ?</summary>
                 <p>Chen and collaborators used evolutionary search over update programs to discover Lion. Compare its entrywise sign update with Muon’s matrix update on a diagonal momentum matrix, then rotate the singular vectors. Which update respects that change of basis? <a href="https://arxiv.org/abs/2302.06675">Symbolic Discovery of Optimization Algorithms</a></p>
